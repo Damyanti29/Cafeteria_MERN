@@ -1,0 +1,90 @@
+.edit-food-backdrop{
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background-color: rgba(0,0,0,0.45);
+}
+.edit-food{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: min(460px,100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 25px;
+    border-radius: 8px;
+    background-color: white;
+    color: #505050;
+    font-size: 14px;
+}
+.edit-food h3{
+    color: #333;
+}
+.edit-food label{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.edit-food input, .edit-food textarea, .edit-food select{
+    padding: 9px 10px;
+    border: 1px solid #c5c5c5;
+    border-radius: 4px;
+    font: inherit;
+    outline-color: tomato;
+}
+.edit-food-image{
+    flex-direction: row !important;
+    align-items: center;
+    gap: 12px !important;
+    cursor: pointer;
+}
+.edit-food-image img{
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px dashed tomato;
+}
+.edit-food-image span{
+    color: tomato;
+    text-decoration: underline;
+}
+.edit-food-row{
+    display: flex;
+    gap: 12px;
+}
+.edit-food-row label{
+    flex: 1;
+}
+.edit-food-error{
+    color: #c0392b;
+}
+.edit-food-note{
+    font-size: 12px;
+    color: #8a8a8a;
+}
+.edit-food-actions{
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+.edit-food-actions button{
+    padding: 9px 18px;
+    border: 1px solid tomato;
+    border-radius: 4px;
+    background-color: white;
+    color: tomato;
+    cursor: pointer;
+}
+.edit-food-actions .edit-food-save{
+    background-color: tomato;
+    color: white;
+}
+.edit-food-actions button:disabled{
+    opacity: 0.6;
+    cursor: default;
+}

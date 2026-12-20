@@ -10,7 +10,7 @@ const Add = ({url,token,onLogout}) => {
         name:"",
         description:"",
         price:"",
-        category:"salad"
+        category:"Salad"
     })
 
     const onChangeHandler =(event) =>{
@@ -34,7 +34,7 @@ const Add = ({url,token,onLogout}) => {
             name:"",
             description:"",
             price:"",
-            category:"salad"
+            category:"Salad"
         })
         alert("Food Added!!");
         setImage(false);
@@ -43,7 +43,7 @@ const Add = ({url,token,onLogout}) => {
         
      }
      else{
-        alert("Error in adding food!!");
+        alert(response.data.message && response.data.message!=="Error" ? response.data.message : "Error in adding food!!");
       
      }
      } catch (error) {
@@ -51,7 +51,8 @@ const Add = ({url,token,onLogout}) => {
             alert("Please login again");
             onLogout();
         } else {
-            alert("Error in adding food!!");
+            // e.g. "Picture must be 2 MB or smaller" or "Please upload a JPG, PNG, WEBP or GIF picture"
+            alert(error.response?.data?.message || "Error in adding food!!");
         }
      }
     }
@@ -68,7 +69,7 @@ const Add = ({url,token,onLogout}) => {
             <label htmlFor="image">
                 <img src={image?URL.createObjectURL(image):assets.upload_area} alt="" />
             </label>
-            <input onChange={(e)=>setImage(e.target.files[0])} type="file" id='image' name='image'  required/>
+            <input onChange={(e)=>setImage(e.target.files[0])} type="file" id='image' name='image' accept="image/jpeg,image/png,image/webp,image/gif" required/>
         </div>
         <div className="add-product-name flex-col">
             <p>Product name</p>
@@ -81,14 +82,14 @@ const Add = ({url,token,onLogout}) => {
         <div className="add-category-price">
             <div className="add-catgeory flex-col">
                 <p>Product category</p>
-                <select  onChange={onChangeHandler}  name="category" id="">
+                <select  onChange={onChangeHandler} value={data.category} name="category" id="">
                     <option value="Salad">Salad</option>
                     <option value="Rolls">Rolls</option>
                     <option value="Deserts">Deserts</option>
                     <option value="Sandwich">Sandwich</option>
                     <option value="Cake">Cake</option>
                     <option value="Pure Veg">Pure Veg</option>
-                    <option value="pasta">pasta</option>
+                    <option value="Pasta">Pasta</option>
                     <option value="Noodles">Noodles</option>
                 </select>
             </div>

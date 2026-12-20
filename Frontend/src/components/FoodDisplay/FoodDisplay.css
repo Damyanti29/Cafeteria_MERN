@@ -12,3 +12,15 @@
     margin-top: 30px;
     gap: 30px;
 }
+.food-display-info{
+    margin-top: 12px;
+    color: #49557e;
+}
+.food-display-info button{
+    border: none;
+    background: none;
+    color: tomato;
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: inherit;
+}

@@ -1,9 +1,85 @@
-import React, { useContext,  useState } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import './Placeorder.css'
 import { StoreContext } from '../../components/context/StoreContext'
 import axios from 'axios'
-const PlaceOrder = () => {
-  const {getTotalCartAmount,token,food_list,cartItem,url}=useContext(StoreContext)
+import { useNavigate } from 'react-router-dom'
+import DemoPayment from './DemoPayment'
+const PlaceOrder = ({setShowLogin}) => {
+  const {getTotalCartAmount,token,setToken,food_list,cartItem,url}=useContext(StoreContext)
+  const navigate = useNavigate()
+
+  // This page is only for signed-in customers with something in the cart.
+  const cartIsEmpty = getTotalCartAmount()===0
+  useEffect(()=>{
+    if (!token) {
+      setShowLogin(true)
+      navigate('/cart')
+    } else if (cartIsEmpty) {
+      navigate('/cart')
+    }
+  },[token,cartIsEmpty,navigate,setShowLogin])
+
+  const [locationStatus,setLocationStatus]=useState("")
+  // "cod" = cash on delivery, "online" = simulated online payment.
+  const [paymentMethod,setPaymentMethod]=useState("cod")
+  const [showPayment,setShowPayment]=useState(false)
+  const [placing,setPlacing]=useState(false)
+
+  // Fill empty fields from the account's saved delivery details.
+  useEffect(()=>{
+    if (!token) return
+    axios.get(url+"/api/user/profile",{headers:{token}})
+      .then((response)=>{
+        const profile=response.data.data
+        if (!response.data.success || !profile) return
+        const saved={...(profile.address || {}),email:profile.address?.email || profile.email}
+        setData((current)=>{
+          const next={...current}
+          for (const key of Object.keys(current)) if (!current[key] && saved[key]) next[key]=saved[key]
+          if (!current.location && saved.location) next.location=saved.location
+          return next
+        })
+      })
+      .catch(()=>{})
+  },[token,url])
+
+  // Gets the device location, then looks up the address with OpenStreetMap so the fields fill in.
+  const useCurrentLocation=()=>{
+    if (!navigator.geolocation) {
+      setLocationStatus("Your browser cannot share its location. Please type your address.")
+      return
+    }
+    setLocationStatus("Finding your location...")
+    navigator.geolocation.getCurrentPosition(async(position)=>{
+      const {latitude,longitude}=position.coords
+      const location={latitude,longitude}
+      try {
+        const response=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&accept-language=en&lat=${latitude}&lon=${longitude}`)
+        if (!response.ok) throw new Error("Address lookup failed")
+        const a=(await response.json()).address || {}
+        const found={
+          street:[a.house_number,a.road,a.neighbourhood || a.suburb].filter(Boolean).join(", "),
+          city:a.city || a.town || a.village || a.county || "",
+          state:a.state || "",
+          zipcode:a.postcode || "",
+          country:a.country || "",
+        }
+        setData((current)=>{
+          const next={...current,location}
+          for (const [key,value] of Object.entries(found)) if (value) next[key]=value
+          return next
+        })
+        setLocationStatus("Address filled from your location. Please check it before paying.")
+      } catch {
+        setData((current)=>({...current,location}))
+        setLocationStatus("Location saved, but the address could not be found. Please type it.")
+      }
+    },(error)=>{
+      setLocationStatus(error.code===error.PERMISSION_DENIED
+        ? "Location permission was denied. Allow it in your browser, or type your address."
+        : "Could not get your location. Please try again or type your address.")
+    },{enableHighAccuracy:true,timeout:15000})
+  }
 
 const [data,setData]= useState({
   firstName:"",
@@ -24,8 +100,10 @@ const onChangeHandler =(event)=>{
   setData(data=>({...data,[name]:value}))
 }
 
-const placeOrder = async (event) => {
-  event.preventDefault();
+const total = getTotalCartAmount()===0 ? 0 : getTotalCartAmount()+20
+
+// Sends the order. Returns { ok, paymentId } or { ok:false, message }.
+const submitOrder = async (method) => {
   let orderItems =[];
   food_list.map((item)=>{
     if (cartItem[item._id]) {
@@ -39,34 +117,60 @@ const placeOrder = async (event) => {
     address:data,
     items:orderItems,
     amount:getTotalCartAmount()+20,
+    paymentMethod:method,
+  }
+  let response
+  try {
+    response=await axios.post(url+"/api/order/placeOrder",orderData,{headers:{token}});
+  } catch (error) {
+    response=error.response
+  }
+  if (response?.data?.success) return {ok:true,paymentId:response.data.paymentId}
+  if (response?.status===401) {
+    // The saved login is no longer valid, for example the account does not exist.
+    localStorage.removeItem("token");
+    setToken("");
+    return {ok:false,message:"Please login again to place your order",loggedOut:true}
+  }
+  return {ok:false,message:response?.data?.message || "Could not place the order. Please try again."}
+}
 
+// The full page reload also refreshes the (now empty) cart.
+const goToMyOrders = () => window.location.replace("/account#my-orders")
+
+const placeOrder = async (event) => {
+  event.preventDefault();
+  if (paymentMethod==="online") {
+    setShowPayment(true)
+    return
   }
-  let response=await axios.post(url+"/api/order/placeOrder",orderData,{headers:{token}});
-  if (response.data.success) {
-    const {session_url,message} =response.data;
-    if (!session_url) alert(message);
-    window.location.replace(session_url || "/");
+  setPlacing(true)
+  const result = await submitOrder("cod")
+  setPlacing(false)
+  if (result.ok) {
+    alert("Order placed! Please keep Rs."+total+" ready to pay in cash on delivery.")
+    goToMyOrders()
+  } else {
+    alert(result.message)
   }
-  else{
-    alert(" YOU HAVE SUCCESSFULLY OVERVIEW THE PROJECT !!");
-  }
-  
 }
 
   return (
-    
+
       <form onSubmit={placeOrder} className="order">
     <div className="order-left">
       <p className="title">
         Delivery Information
       </p>
+      <button type='button' className='location-btn' onClick={useCurrentLocation}>Use current location</button>
+      {locationStatus && <p className='location-status' role='status'>{locationStatus}</p>}
       <div className="multi">
         <input name='firstName' onChange={onChangeHandler} value={data.firstName} type='text' placeholder='First Name' required/>
         <input  name='lastName' onChange={onChangeHandler} value={data.lastName}type='text'placeholder='Last Name' required/>
       </div>
       <input name='email' onChange={onChangeHandler} value={data.email} type="email" placeholder='EMAIL ID' />
       <input name='street' onChange={onChangeHandler} value={data.street} type="text" placeholder='Street' />
-      
+
     <div className="multi">
         <input name='city' onChange={onChangeHandler} value={data.city} type='text' placeholder='city' required/>
         <input name='state' onChange={onChangeHandler} value={data.state} type='text'placeholder='state' required/>
@@ -95,12 +199,35 @@ const placeOrder = async (event) => {
                 <b>Rs.{getTotalCartAmount()===0?0:getTotalCartAmount()+20}</b>
               </div>
             </div>
-            <button type='submit' > PAY</button>
+            <fieldset className='payment-options'>
+              <legend>Payment method</legend>
+              <label className={paymentMethod==="cod" ? "selected" : ""}>
+                <input type='radio' name='paymentMethod' value='cod' checked={paymentMethod==="cod"} onChange={()=>setPaymentMethod("cod")} />
+                <span><b>Cash on Delivery</b><small>Pay Rs.{total} in cash when your food arrives</small></span>
+              </label>
+              <label className={paymentMethod==="online" ? "selected" : ""}>
+                <input type='radio' name='paymentMethod' value='online' checked={paymentMethod==="online"} onChange={()=>setPaymentMethod("online")} />
+                <span><b>Pay Online</b><small>Card payment (demo, no real money is charged)</small></span>
+              </label>
+            </fieldset>
+            <button type='submit' disabled={placing}>{placing ? "PLACING ORDER..." : paymentMethod==="online" ? `PAY Rs.${total}` : "PLACE ORDER"}</button>
           </div>
-         
+
     </div>
+      {showPayment && (
+        <DemoPayment
+          amount={total}
+          onPay={async()=>{
+            const result = await submitOrder("online")
+            if (result.loggedOut) { setShowPayment(false); alert(result.message) }
+            return result
+          }}
+          onCancel={()=>setShowPayment(false)}
+          onDone={goToMyOrders}
+        />
+      )}
    </form>
-   
+
 
   )
 }

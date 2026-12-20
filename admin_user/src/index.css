@@ -19,3 +19,52 @@ hr{
 .app-content{
   display: flex;
 }
+/* Filter bar used on the Food, Users and Orders pages. */
+.filters{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 15px 0 5px;
+}
+.filters input, .filters select{
+  padding: 8px 10px;
+  border: 1px solid #c5c5c5;
+  border-radius: 4px;
+  font-size: 13px;
+  outline-color: tomato;
+  background-color: white;
+}
+.filters input[type="search"]{
+  min-width: 220px;
+}
+.filters input[type="number"]{
+  width: 100px;
+}
+.filters label{
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #6d6d6d;
+}
+.filters button{
+  padding: 8px 16px;
+  border: 1px solid tomato;
+  border-radius: 4px;
+  background-color: white;
+  color: tomato;
+  cursor: pointer;
+}
+.filters button:hover{
+  background-color: tomato;
+  color: white;
+}
+.filters-count{
+  font-size: 13px;
+  color: #8a8a8a;
+  margin-bottom: 10px;
+}
+.filters-empty{
+  padding: 15px;
+  color: #8a8a8a;
+}

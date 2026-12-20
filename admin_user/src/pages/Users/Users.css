@@ -1,0 +1,43 @@
+.user-list{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+.user-card{
+    display: grid;
+    grid-template-columns: 1.3fr 1.7fr 1fr;
+    gap: 20px;
+    padding: 18px 20px;
+    border: 1px solid #cacaca;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #505050;
+    background-color: white;
+}
+.user-card p{
+    margin-bottom: 4px;
+}
+.user-name{
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+}
+.user-label{
+    font-weight: 600;
+    color: tomato;
+}
+.user-card a{
+    color: tomato;
+    text-decoration: underline;
+}
+.users-error{
+    color: #c0392b;
+}
+@media (max-width:900px){
+    .user-card{
+        grid-template-columns: 1fr;
+        gap: 10px;
+        font-size: 13px;
+    }
+}

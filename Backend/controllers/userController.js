@@ -3,6 +3,7 @@ import jwt from 'jsonwebtoken'
 import bcrypt from 'bcrypt'
 import validator from 'validator'
 import { createHash, timingSafeEqual } from 'crypto'
+import orderModel from "../models/orderModel.js";
 
 
 const loginUser = async (req,res)=>{
@@ -99,4 +100,48 @@ const loginAdmin = (req, res) => {
     res.json({ success: true, token });
 };
 
-export{loginUser,registerUser,loginAdmin};
+// Account details that are safe to show (never the password).
+const publicProfile = (user) => ({
+    _id: String(user._id),
+    name: user.name,
+    email: user.email,
+    phone: user.phone ?? null,
+    address: user.address ?? null,
+    createdAt: user.createdAt ?? null,
+});
+
+// Signed-in customer: their own account details.
+const getProfile = async (req, res) => {
+    try {
+        const user = await userModel.findById(req.userId);
+        res.json({ success: true, data: publicProfile(user) });
+    } catch (error) {
+        console.log(error);
+        res.json({ success: false, message: "Error" });
+    }
+};
+
+// Admin only: registered users with their saved details and order totals.
+const listUsers = async (req, res) => {
+    try {
+        const [users, orders] = await Promise.all([userModel.find({}), orderModel.find({})]);
+        const stats = new Map();
+        for (const order of orders) {
+            const entry = stats.get(String(order.userId)) ?? { orderCount: 0, totalSpent: 0, lastOrderAt: null };
+            entry.orderCount += 1;
+            entry.totalSpent += Number(order.amount) || 0;
+            if (!entry.lastOrderAt || new Date(order.date) > new Date(entry.lastOrderAt)) entry.lastOrderAt = order.date;
+            stats.set(String(order.userId), entry);
+        }
+        const data = users.map((user) => ({
+            ...publicProfile(user),
+            ...(stats.get(String(user._id)) ?? { orderCount: 0, totalSpent: 0, lastOrderAt: null }),
+        }));
+        res.json({ success: true, data });
+    } catch (error) {
+        console.log(error);
+        res.json({ success: false, message: "Error" });
+    }
+};
+
+export{loginUser,registerUser,loginAdmin,listUsers,getProfile};

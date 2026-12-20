@@ -1,0 +1,188 @@
+.account{
+    margin: 60px 0 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    color: #49557e;
+}
+.account h2{
+    font-size: 28px;
+}
+.account-card{
+    display: flex;
+    gap: 25px;
+    align-items: flex-start;
+    border: 1px solid tomato;
+    border-radius: 8px;
+    padding: 25px;
+    background-color: #fff8f6;
+}
+.account-avatar{
+    width: 60px;
+    height: 60px;
+    padding: 12px;
+    border-radius: 50%;
+    border: 1px solid tomato;
+    background-color: white;
+}
+.account-details{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 16px;
+}
+.account-details h3{
+    font-size: 22px;
+}
+.account-details a{
+    color: tomato;
+    text-decoration: underline;
+}
+.account-orders{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.account-order{
+    display: grid;
+    grid-template-columns: 0.5fr 3fr 1fr 1fr 1.2fr;
+    align-items: center;
+    gap: 20px;
+    padding: 15px 20px;
+    border: 1px solid tomato;
+    border-radius: 6px;
+    font-size: 15px;
+}
+.account-order img{
+    width: 45px;
+}
+.account-order-items{
+    font-weight: 600;
+}
+.account-order-date{
+    font-size: 13px;
+    color: #7a7a7a;
+}
+.account-order-status{
+    color: tomato;
+    font-weight: 600;
+}
+.account-error{
+    color: #c0392b;
+}
+@media (max-width:900px){
+    .account-order{
+        grid-template-columns: 1fr 2fr 1fr;
+        font-size: 13px;
+    }
+    .account-order img{
+        display: none;
+    }
+    .account-card{
+        flex-direction: column;
+    }
+}
+.account-order-feedback{
+    grid-column: 1 / -1;
+    padding-top: 12px;
+    border-top: 1px dashed #f2b8ab;
+    font-size: 14px;
+}
+.account-order-feedback p{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.account-feedback-note{
+    font-style: italic;
+    color: #49557e;
+}
+.feedback-popup-backdrop{
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background-color: rgba(0,0,0,0.45);
+}
+.feedback-popup{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: min(420px,100%);
+    padding: 25px;
+    border-radius: 8px;
+    background-color: white;
+    animation: popup-in 0.25s ease-out;
+}
+.feedback-popup h3{
+    color: #333;
+}
+.feedback-popup-items{
+    font-size: 13px;
+    color: #7a7a7a;
+}
+.feedback-popup-close{
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    border: none;
+    background: none;
+    font-size: 24px;
+    color: #999;
+    cursor: pointer;
+}
+.feedback-popup-later{
+    align-self: center;
+    border: none;
+    background: none;
+    color: #7a7a7a;
+    text-decoration: underline;
+    cursor: pointer;
+}
+@keyframes popup-in{
+    from{ transform: translateY(15px); opacity: 0; }
+    to{ transform: none; opacity: 1; }
+}
+@media (max-width:600px){
+    .account-order{
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        padding: 15px;
+    }
+    .account-order > div:nth-child(2){
+        grid-column: 1 / -1;
+    }
+    .tracker-steps li{
+        font-size: 11px;
+    }
+}
+.account-order-meta{
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    align-items: center;
+    font-size: 13px;
+    color: #49557e;
+}
+.account-order-meta a{
+    color: tomato;
+}
+.account-pay{
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+}
+.account-pay.paid{
+    background-color: #e8f8ee;
+    color: #1e8449;
+}
+.account-pay.due{
+    background-color: #fff4e5;
+    color: #9a6400;
+}

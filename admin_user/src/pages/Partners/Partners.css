@@ -1,0 +1,137 @@
+.partner-form{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 640px;
+    margin: 10px 0 25px;
+    padding: 18px;
+    border: 1px solid #e2e2e2;
+    border-radius: 6px;
+}
+.partner-form-title{
+    font-weight: 600;
+    color: #333;
+}
+.partner-form-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+.partner-form input{
+    padding: 9px 10px;
+    border: 1px solid #c5c5c5;
+    border-radius: 4px;
+    outline-color: tomato;
+}
+.partner-form button, .partner-card button{
+    align-self: flex-start;
+    padding: 8px 18px;
+    border: 1px solid tomato;
+    border-radius: 4px;
+    background-color: tomato;
+    color: white;
+    cursor: pointer;
+}
+.partner-form button:disabled, .partner-card button:disabled{
+    opacity: 0.6;
+    cursor: default;
+}
+.partner-hint{
+    font-size: 12px;
+    color: #8a8a8a;
+}
+.partner-error{
+    color: #c0392b;
+    font-size: 13px;
+}
+.partner-list{
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(230px,1fr));
+    gap: 15px;
+}
+.partner-card{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 15px;
+    border: 1px solid tomato;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #505050;
+}
+.partner-card.off{
+    border-color: #ccc;
+    background-color: #fafafa;
+}
+.partner-card button{
+    padding: 6px 12px;
+    background-color: white;
+    color: tomato;
+    font-size: 12px;
+}
+.partner-card button.solid{
+    background-color: tomato;
+    color: white;
+}
+.partner-card button.danger{
+    border-color: #c0392b;
+    color: #c0392b;
+}
+.partner-card button.danger:hover:not(:disabled){
+    background-color: #c0392b;
+    color: white;
+}
+.partner-actions{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+}
+.partner-edit{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.partner-edit label{
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 12px;
+    color: #666;
+}
+.partner-edit input{
+    padding: 7px 9px;
+    border: 1px solid #c5c5c5;
+    border-radius: 4px;
+    outline-color: tomato;
+    font-size: 13px;
+}
+.partner-card-head{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.partner-name{
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+}
+.partner-state{
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+}
+.partner-state.on{
+    background-color: #e8f8ee;
+    color: #1e8449;
+}
+.partner-state.off{
+    background-color: #eee;
+    color: #777;
+}
+@media (max-width:700px){
+    .partner-form-grid{
+        grid-template-columns: 1fr;
+    }
+}

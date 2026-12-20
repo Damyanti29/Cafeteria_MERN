@@ -6,7 +6,9 @@ const foodSchema =new mongoose.Schema({
     description:{type:String,required:true},
    price:{type:Number,required:true},
    image:{type:String,required:true},
-   category:{type:String,required:true}
+   category:{type:String,required:true},
+   // Set when the admin deletes the food; it can be restored until deleted for good.
+   deletedAt:{type:Date,default:null}
 })
 
 const foodModel = createModel("foods",{

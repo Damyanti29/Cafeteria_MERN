@@ -96,8 +96,11 @@ const StoreContextProvider = (props) => {
   const [cartItem, setCartItem] = useState({});
   // Local backend while developing; the hosted one in production builds.
   const url = import.meta.env.DEV ? "http://localhost:4000" : "https://cafeteria-mern-backend.onrender.com";
-  const [token, setToken] = useState("");
+  // Read straight away, so pages that need a login know about it on their first render.
+  const [token, setToken] = useState(() => localStorage.getItem("token") || "");
   const [food_list, setFoodList] = useState([]);
+  // Text typed in the navbar search; the home page shows only matching dishes.
+  const [searchQuery, setSearchQuery] = useState("");
 
   const addToCart = async (itemId) => {
     if (!itemId) return;
@@ -180,6 +183,11 @@ const StoreContextProvider = (props) => {
     } catch (err) {
       console.error("Failed to load cart data:", err);
       setCartItem({}); // fallback to avoid breaking cart
+      // The saved login is no longer valid (for example the account does not exist), so sign out.
+      if (err.response?.status === 401) {
+        localStorage.removeItem("token");
+        setToken("");
+      }
     }
   };
 
@@ -188,7 +196,6 @@ const StoreContextProvider = (props) => {
       await fetchFoodList();
       const savedToken = localStorage.getItem("token");
       if (savedToken) {
-        setToken(savedToken);
         await loadCartData(savedToken);
       }
     }
@@ -197,6 +204,8 @@ const StoreContextProvider = (props) => {
 
   const contextValue = {
     food_list,
+    searchQuery,
+    setSearchQuery,
     cartItem,
     setCartItem,
     addToCart,

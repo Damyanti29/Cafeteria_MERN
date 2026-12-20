@@ -58,6 +58,9 @@ color:aliceblue;
 .navbar-profile{
     position: relative;
 }
+.navbar-profile > img{
+    cursor: pointer;
+}
 .nav-dropdown{
 position: absolute;
 display:none;
@@ -86,6 +89,9 @@ visibility: hidden;
 }
 .nav-dropdown img{
     width: 20px;
+}
+.nav-dropdown li p{
+    white-space: nowrap;
 }
 .nav-dropdown li:hover{
     color:tomato;
@@ -152,4 +158,36 @@ visibility: hidden;
         padding: 8px 25px;
         /* font-size: 15px; */
     }
+}
+/* Navbar search: the icon opens a box; typing filters the dishes on the home page. */
+.navbar-search-box{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.navbar-search-box input{
+    width: min(160px,30vw);
+    padding: 8px 12px;
+    font-size: 16px;
+    border: 1px solid tomato;
+    border-radius: 20px;
+    outline-color: tomato;
+}
+.navBar .navbar-search-toggle,
+.navBar .navbar-search-clear{
+    display: flex;
+    align-items: center;
+    padding: 4px;
+    border: none;
+    background: transparent;
+    font-size: 22px;
+    color: #49577e;
+}
+.navBar .navbar-search-toggle:hover,
+.navBar .navbar-search-clear:hover{
+    background: transparent;
+    color: tomato;
+}
+.navbar-right > button{
+    white-space: nowrap;
 }

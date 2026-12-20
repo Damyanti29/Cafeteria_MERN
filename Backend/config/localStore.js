@@ -42,8 +42,8 @@ export const createLocalModel = (name, { required, prepare = (doc) => doc, seed 
             return this
         }
 
-        static async find() {
-            return read()
+        static async find(filter = {}) {
+            return read().filter((doc) => Object.entries(filter).every(([key, value]) => doc[key] === value))
         }
 
         static async findOne(filter) {

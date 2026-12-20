@@ -2,9 +2,21 @@ import React, { useContext } from 'react'
 import './Cart.css'
 import { StoreContext } from '../../components/context/StoreContext'
 import { useNavigate } from 'react-router-dom';
-const Cart = () => {
-  const { cartItem, food_list, removeFromCart , getTotalCartAmount,url } = useContext(StoreContext);
+const Cart = ({setShowLogin}) => {
+  const { cartItem, food_list, removeFromCart , getTotalCartAmount,url,token } = useContext(StoreContext);
   const navigate =useNavigate();
+
+  // Only signed-in customers can check out.
+  const proceedToPay =()=>{
+    if (getTotalCartAmount()===0) {
+      alert("Your cart is empty");
+    } else if (!token) {
+      alert("Please sign up or login to place an order");
+      setShowLogin(true);
+    } else {
+      navigate('/order');
+    }
+  }
   return (
     <div>
       <div className="cart">
@@ -57,7 +69,7 @@ const Cart = () => {
                 <b>Rs.{getTotalCartAmount()===0?0:getTotalCartAmount()+20}</b>
               </div>
             </div>
-            <button onClick={()=>navigate('/order')}>PROCEED TO PAY</button>
+            <button onClick={proceedToPay}>PROCEED TO PAY</button>
           </div>
          
         <div className="promocode">

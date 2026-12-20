@@ -1,0 +1,48 @@
+.order-list{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+.order-item{
+    display: grid;
+    grid-template-columns: 0.5fr 2fr 1fr 1fr 1fr;
+    align-items: start;
+    gap: 20px;
+    border: 1px solid tomato;
+    padding: 20px;
+    font-size: 14px;
+    color: #505050;
+}
+.order-item img{
+    width: 40px;
+}
+.order-item p{
+    margin-bottom: 4px;
+}
+.order-item-food, .order-item-name{
+    font-weight: 600;
+}
+.order-status{
+    color: tomato;
+    font-weight: 600;
+}
+.order-date{
+    font-size: 12px;
+}
+.orders-error{
+    color: #c0392b;
+}
+@media (max-width:1000px){
+    .order-item{
+        grid-template-columns: 0.5fr 2fr 1fr;
+        font-size: 12px;
+    }
+    .order-item img{
+        width: 30px;
+    }
+}
+.order-map-link{
+    color: tomato;
+    text-decoration: underline;
+}

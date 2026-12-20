@@ -1,0 +1,16 @@
+.payment-badge{
+    display: inline-block;
+    width: fit-content;
+    padding: 3px 9px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+.payment-badge.paid{
+    background-color: #e8f8ee;
+    color: #1e8449;
+}
+.payment-badge.cash{
+    background-color: #fff4e5;
+    color: #b9770e;
+}

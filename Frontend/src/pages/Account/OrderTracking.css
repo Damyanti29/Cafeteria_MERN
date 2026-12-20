@@ -1,0 +1,219 @@
+.order-tracker{
+    grid-column: 1 / -1;
+    padding-top: 12px;
+    border-top: 1px dashed #f2b8ab;
+}
+.tracker-steps{
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.tracker-steps li{
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: #9a9a9a;
+}
+/* Line joining each step to the one before it. */
+.tracker-steps li + li::before{
+    content: "";
+    position: absolute;
+    top: 12px;
+    right: 50%;
+    width: 100%;
+    height: 3px;
+    background-color: #e2e2e2;
+    z-index: 0;
+}
+.tracker-steps li.done + li::before{
+    background-color: tomato;
+}
+.tracker-dot{
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid #e2e2e2;
+    background-color: white;
+    font-size: 12px;
+    font-weight: 600;
+}
+.tracker-steps li.done, .tracker-steps li.current{
+    color: #333;
+}
+.tracker-steps li.done .tracker-dot{
+    border-color: tomato;
+    background-color: tomato;
+    color: white;
+}
+.tracker-steps li.current .tracker-dot{
+    border-color: tomato;
+    color: tomato;
+}
+.tracker-text{
+    margin-top: 10px;
+    text-align: center;
+    font-size: 13px;
+    color: #49557e;
+}
+
+.delivery-road-wrap{
+    margin-top: 12px;
+}
+.delivery-road{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.road-end svg{
+    display: block;
+    width: 34px;
+    height: 34px;
+}
+.road-track{
+    position: relative;
+    flex: 1;
+    height: 44px;
+    /* Keeps the scooter inside the road at both ends. */
+    margin: 0 24px;
+}
+.road-line{
+    position: absolute;
+    left: -24px;
+    right: -24px;
+    bottom: 6px;
+    height: 6px;
+    border-radius: 3px;
+    background: repeating-linear-gradient(90deg,#d9d9d9 0 14px,transparent 14px 22px);
+}
+.road-done{
+    position: absolute;
+    left: -24px;
+    bottom: 6px;
+    height: 6px;
+    border-radius: 3px;
+    background-color: tomato;
+    transition: width 1s linear;
+}
+.road-scooter{
+    position: absolute;
+    bottom: 10px;
+    width: 48px;
+    transform: translateX(-50%);
+    transition: left 1s linear;
+}
+.road-scooter svg{
+    display: block;
+    width: 48px;
+    height: 32px;
+}
+.delivery-road.moving .road-scooter{
+    animation: scooter-bump 0.6s ease-in-out infinite;
+}
+.delivery-road.moving .wheel{
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: wheel-spin 0.5s linear infinite;
+}
+.delivery-road.arrived .road-home svg{
+    animation: home-pop 0.6s ease-out;
+}
+.road-message{
+    margin-top: 6px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #e67e22;
+}
+.road-message.arrived{
+    color: #27ae60;
+}
+@keyframes scooter-bump{
+    0%,100%{ margin-bottom: 0; }
+    50%{ margin-bottom: 2px; }
+}
+@keyframes wheel-spin{
+    to{ transform: rotate(360deg); }
+}
+@keyframes home-pop{
+    0%{ transform: scale(1); }
+    50%{ transform: scale(1.3); }
+    100%{ transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce){
+    .road-scooter, .road-done{ transition: none; }
+    .delivery-road.moving .road-scooter, .delivery-road.moving .wheel, .delivery-road.arrived .road-home svg{ animation: none; }
+}
+
+.star-rating{
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    color: #ddd;
+    font-size: 18px;
+}
+.star-rating .on{
+    color: #f5a623;
+}
+.star-rating.large{
+    font-size: 30px;
+}
+.star-rating.input button{
+    padding: 0 2px;
+    border: none;
+    background: none;
+    color: #ddd;
+    font-size: inherit;
+    line-height: 1;
+    cursor: pointer;
+}
+.star-rating.input button.on{
+    color: #f5a623;
+}
+.star-label{
+    margin-left: 8px;
+    font-size: 13px;
+    color: #49557e;
+}
+.feedback-form{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.feedback-form-title{
+    font-weight: 600;
+    color: #333;
+}
+.feedback-form textarea{
+    padding: 10px;
+    border: 1px solid #c5c5c5;
+    border-radius: 4px;
+    font: inherit;
+    resize: vertical;
+    outline-color: tomato;
+}
+.feedback-form button[type=submit]{
+    align-self: flex-start;
+    padding: 9px 20px;
+    border: none;
+    border-radius: 4px;
+    background-color: tomato;
+    color: white;
+    cursor: pointer;
+}
+.feedback-form button[type=submit]:disabled{
+    opacity: 0.6;
+}
+.feedback-form-error{
+    color: #c0392b;
+    font-size: 13px;
+}

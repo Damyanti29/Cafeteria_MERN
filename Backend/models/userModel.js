@@ -9,12 +9,15 @@ const userSchema = new mongoose.Schema({
     email:{type:String,required:true,unique:true},
     password:{type:String,required:true},
     cartData:{type:Object,default:{}},
+    phone:{type:String},
+    address:{type:Object},
+    createdAt:{type:Date,default:Date.now},
 
 },{minimize:false})
 
 const userModel = createModel("users",{
     required:["name","email","password"],
-    prepare:(doc)=>({cartData:{},...doc})
+    prepare:(doc)=>({cartData:{},createdAt:new Date().toISOString(),...doc})
 },() => mongoose.models.user || mongoose.model("user",userSchema))
 
 export default userModel;
