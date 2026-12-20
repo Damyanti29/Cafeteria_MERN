@@ -1,0 +1,22 @@
+.admin-login{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: min(90%,320px);
+    margin: 60px auto;
+    color: #6d6d6d;
+}
+.admin-login input{
+    padding: 10px;
+}
+.admin-login button, .logout-btn{
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    color: white;
+    background-color: tomato;
+}
+.admin-login-error{
+    color: #c0392b;
+}

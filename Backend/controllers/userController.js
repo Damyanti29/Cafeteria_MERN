@@ -2,6 +2,7 @@ import userModel from "../models/userModel.js";
 import jwt from 'jsonwebtoken'
 import bcrypt from 'bcrypt'
 import validator from 'validator'
+import { createHash, timingSafeEqual } from 'crypto'
 
 
 const loginUser = async (req,res)=>{
@@ -76,4 +77,26 @@ const registerUser = async (req, res) => {
     }
 };
 
-export{loginUser,registerUser};
+// The admin account comes from ADMIN_EMAIL and ADMIN_PASSWORD, not from the users table.
+const sameText = (a, b) => {
+    const hash = (text) => createHash("sha256").update(String(text)).digest();
+    return timingSafeEqual(hash(a), hash(b));
+};
+
+const loginAdmin = (req, res) => {
+    const { email, password } = req.body;
+    const { ADMIN_EMAIL, ADMIN_PASSWORD, JWT_SECRET } = process.env;
+
+    if (!ADMIN_EMAIL || !ADMIN_PASSWORD || !JWT_SECRET) {
+        return res.status(503).json({ success: false, message: "Admin login is not set up on the server" });
+    }
+    const emailMatches = sameText(email, ADMIN_EMAIL);
+    const passwordMatches = sameText(password, ADMIN_PASSWORD);
+    if (!emailMatches || !passwordMatches) {
+        return res.status(401).json({ success: false, message: "Invalid Credential" });
+    }
+    const token = jwt.sign({ role: "admin" }, JWT_SECRET, { expiresIn: "1d" });
+    res.json({ success: true, token });
+};
+
+export{loginUser,registerUser,loginAdmin};

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import './List.css'
 import axios from 'axios'
-const List = ({url}) => {
+const List = ({url,token,onLogout}) => {
 
 
     const[list,setList]=useState([])
@@ -20,7 +20,7 @@ const List = ({url}) => {
     const removeFood= async(foodId)=>{
     try {  
 
-     const response= await axios.post(`${url}/api/food/remove`,{id:foodId})
+     const response= await axios.post(`${url}/api/food/remove`,{id:foodId},{headers:{token}})
      await fetchList();
      if (response.data.success) {
        alert("SuccessFully Removed");
@@ -29,7 +29,13 @@ const List = ({url}) => {
         alert("Error in Removing");
     }
 }catch(error){
-    console.error(error)
+    if (error.response?.status===401) {
+        alert("Please login again");
+        onLogout();
+    } else {
+        console.error(error)
+        alert("Error in Removing");
+    }
    
 }
 

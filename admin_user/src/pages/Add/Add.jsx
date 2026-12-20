@@ -3,7 +3,7 @@ import './Add.css'
 import { assets } from '../../assets/assets'
 import axios from 'axios'
 
-const Add = ({url}) => {
+const Add = ({url,token,onLogout}) => {
     
     const[image,setImage]=useState(null);
     const [data,setData]=useState({
@@ -27,7 +27,8 @@ const Add = ({url}) => {
      formData.append("price",Number(data.price))
      formData.append("category",data.category)
      formData.append("image",image)
-     const response =await axios.post(`${url}/api/food/add`,formData)
+     try {
+     const response =await axios.post(`${url}/api/food/add`,formData,{headers:{token}})
      if(response.data.success){
         setData({
             name:"",
@@ -44,6 +45,14 @@ const Add = ({url}) => {
      else{
         alert("Error in adding food!!");
       
+     }
+     } catch (error) {
+        if (error.response?.status===401) {
+            alert("Please login again");
+            onLogout();
+        } else {
+            alert("Error in adding food!!");
+        }
      }
     }
     useEffect(()=>{

@@ -53,6 +53,9 @@ const placeOrder = async (req,res) => {
         // })
         // res.json({success:true,session_url:session.url})
 
+        // Online payment is switched off above, so the order is confirmed directly.
+        res.json({success:true,message:"Order Placed",orderId:newOrder._id})
+
     } catch (error) {
         console.log(error);
         res.json({success:false,message:"Error"})

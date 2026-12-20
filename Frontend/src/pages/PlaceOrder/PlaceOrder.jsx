@@ -43,8 +43,9 @@ const placeOrder = async (event) => {
   }
   let response=await axios.post(url+"/api/order/placeOrder",orderData,{headers:{token}});
   if (response.data.success) {
-    const {session_url} =response.data;
-    window.location.replace(session_url);
+    const {session_url,message} =response.data;
+    if (!session_url) alert(message);
+    window.location.replace(session_url || "/");
   }
   else{
     alert(" YOU HAVE SUCCESSFULLY OVERVIEW THE PROJECT !!");

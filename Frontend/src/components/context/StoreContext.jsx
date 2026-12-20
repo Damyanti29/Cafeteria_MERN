@@ -94,7 +94,8 @@ export const StoreContext = createContext(null);
 
 const StoreContextProvider = (props) => {
   const [cartItem, setCartItem] = useState({});
-  const url = "https://cafeteria-mern-backend.onrender.com";
+  // Local backend while developing; the hosted one in production builds.
+  const url = import.meta.env.DEV ? "http://localhost:4000" : "https://cafeteria-mern-backend.onrender.com";
   const [token, setToken] = useState("");
   const [food_list, setFoodList] = useState([]);
 
