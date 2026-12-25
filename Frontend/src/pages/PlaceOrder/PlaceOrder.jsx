@@ -4,20 +4,34 @@ import { StoreContext } from '../../components/context/StoreContext'
 import axios from 'axios'
 import { useNavigate } from 'react-router-dom'
 import DemoPayment from './DemoPayment'
+
+const FIELDS = [
+  {name:"firstName",label:"First name",autoComplete:"given-name",required:true},
+  {name:"lastName",label:"Last name",autoComplete:"family-name",required:true},
+  {name:"email",label:"Email (optional)",type:"email",autoComplete:"email",wide:true},
+  {name:"phone",label:"Phone",type:"tel",autoComplete:"tel",required:true,wide:true},
+  {name:"street",label:"House number and street (optional)",autoComplete:"street-address",wide:true},
+  {name:"city",label:"City",autoComplete:"address-level2",required:true},
+  {name:"state",label:"State",autoComplete:"address-level1",required:true},
+  {name:"zipcode",label:"PIN code",autoComplete:"postal-code",required:true},
+  {name:"country",label:"Country",autoComplete:"country-name",required:true},
+]
+
 const PlaceOrder = ({setShowLogin}) => {
-  const {getTotalCartAmount,token,setToken,food_list,cartItem,url}=useContext(StoreContext)
+  const {getTotalCartAmount,token,setToken,food_list,cartItem,cartReady,url}=useContext(StoreContext)
   const navigate = useNavigate()
 
   // This page is only for signed-in customers with something in the cart.
+  // After a refresh the cart needs a moment to load, so "empty" counts only once it has.
   const cartIsEmpty = getTotalCartAmount()===0
   useEffect(()=>{
     if (!token) {
       setShowLogin(true)
       navigate('/cart')
-    } else if (cartIsEmpty) {
+    } else if (cartReady && cartIsEmpty) {
       navigate('/cart')
     }
-  },[token,cartIsEmpty,navigate,setShowLogin])
+  },[token,cartReady,cartIsEmpty,navigate,setShowLogin])
 
   const [locationStatus,setLocationStatus]=useState("")
   // "cod" = cash on delivery, "online" = simulated online payment.
@@ -155,35 +169,26 @@ const placeOrder = async (event) => {
   }
 }
 
+  if (!cartReady) return <p className='order-loading' role='status'>Loading your order...</p>
+
   return (
 
       <form onSubmit={placeOrder} className="order">
     <div className="order-left">
-      <p className="title">
-        Delivery Information
-      </p>
+      <h1 className="title">Delivery information</h1>
       <button type='button' className='location-btn' onClick={useCurrentLocation}>Use current location</button>
       {locationStatus && <p className='location-status' role='status'>{locationStatus}</p>}
-      <div className="multi">
-        <input name='firstName' onChange={onChangeHandler} value={data.firstName} type='text' placeholder='First Name' required/>
-        <input  name='lastName' onChange={onChangeHandler} value={data.lastName}type='text'placeholder='Last Name' required/>
+      <div className='order-fields'>
+        {FIELDS.map(({name,label,wide,...input})=>(
+          <label key={name} className={wide ? "wide" : ""}>{label}
+            <input name={name} value={data[name]} onChange={onChangeHandler} type='text' {...input} />
+          </label>
+        ))}
       </div>
-      <input name='email' onChange={onChangeHandler} value={data.email} type="email" placeholder='EMAIL ID' />
-      <input name='street' onChange={onChangeHandler} value={data.street} type="text" placeholder='Street' />
-
-    <div className="multi">
-        <input name='city' onChange={onChangeHandler} value={data.city} type='text' placeholder='city' required/>
-        <input name='state' onChange={onChangeHandler} value={data.state} type='text'placeholder='state' required/>
-        </div>
-      <div className="multi">
-        <input name='zipcode' onChange={onChangeHandler} value={data.zipcode} type='text' placeholder='zip code' required/>
-        <input name='country' onChange={onChangeHandler} value={data.country} type='text'placeholder='country' required />
-      </div>
-      <input name='phone' onChange={onChangeHandler} value={data.phone} type='text'placeholder='phone' required/>
       </div>
     <div className="order-right">
     <div className="cart-total">
-            <h2>Cart Totals</h2>
+            <h2>Order summary</h2>
             <div>
               <div className="cart-total-details">
                 <p>Subtotal</p>
@@ -210,7 +215,7 @@ const placeOrder = async (event) => {
                 <span><b>Pay Online</b><small>Card payment (demo, no real money is charged)</small></span>
               </label>
             </fieldset>
-            <button type='submit' disabled={placing}>{placing ? "PLACING ORDER..." : paymentMethod==="online" ? `PAY Rs.${total}` : "PLACE ORDER"}</button>
+            <button type='submit' disabled={placing}>{placing ? "Placing order..." : paymentMethod==="online" ? `Pay Rs.${total}` : "Place order"}</button>
           </div>
 
     </div>

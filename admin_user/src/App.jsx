@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react'
-import {Navigate, Route, Routes} from 'react-router-dom'
+import {Navigate, Route, Routes, useNavigate} from 'react-router-dom'
 import Navbar from './components/Navbar/Navbar'
 import SideBar from './components/sideBar/SideBar'
 import Add from './pages/Add/Add'
@@ -12,6 +12,8 @@ import Delivery from './pages/Delivery/Delivery'
 import Feedback from './pages/Feedback/Feedback'
 import Partners from './pages/Partners/Partners'
 import MyDeliveries from './pages/MyDeliveries/MyDeliveries'
+import Dashboard from './pages/Dashboard/Dashboard'
+import { useOrderWatch } from './utils/useOrderWatch'
 
 const App = () => {
   // Local backend while developing; the hosted one in production builds.
@@ -39,10 +41,13 @@ const App = () => {
     setRiderToken("")
   },[])
 
+  const navigate = useNavigate()
+  // Does nothing until an admin is logged in.
+  const watch = useOrderWatch({url,token:riderToken ? "" : token,onLogout:logout,onOpen:()=>navigate("/delivery")})
+
   if (riderToken) return (
     <div>
-       <Navbar onLogout={riderLogout}/>
-       <hr/>
+       <Navbar role='Delivery partner' onLogout={riderLogout}/>
        <MyDeliveries url={url} token={riderToken} onLogout={riderLogout}/>
     </div>
   )
@@ -50,27 +55,26 @@ const App = () => {
   if (!token) return (
     <div>
        <Navbar/>
-       <hr/>
        <Login url={url} onLogin={login}/>
     </div>
   )
 
   return (
     <div>
-       <Navbar onLogout={logout}/>
-       <hr/>
+       <Navbar role='Admin' onLogout={logout} showSound/>
        <div className="app-content">
-      <SideBar/>
+      <SideBar waiting={watch.waiting}/>
      <Routes>
+      <Route path='/dashboard' element={<Dashboard orders={watch.orders} loading={watch.loading} error={watch.error}/>}/>
       <Route path='/add' element={<Add  url={url} token={token} onLogout={logout}/>}/>
       <Route path='/list' element={<List url={url} token={token} onLogout={logout}/>}/>
       <Route path='/deleted' element={<Deleted url={url} token={token} onLogout={logout}/>}/>
       <Route path='/orders' element={<Orders url={url} token={token} onLogout={logout}/>}/>
-      <Route path='/delivery' element={<Delivery url={url} token={token} onLogout={logout}/>}/>
+      <Route path='/delivery' element={<Delivery url={url} token={token} onLogout={logout} waiting={watch.waiting} onOrdersChanged={watch.refresh}/>}/>
       <Route path='/partners' element={<Partners url={url} token={token} onLogout={logout}/>}/>
       <Route path='/feedback' element={<Feedback url={url} token={token} onLogout={logout}/>}/>
       <Route path='/users' element={<Users url={url} token={token} onLogout={logout}/>}/>
-      <Route path='/' element={<Navigate to='/orders' replace/>}/>
+      <Route path='/' element={<Navigate to='/dashboard' replace/>}/>
      </Routes>
        </div>
     </div>

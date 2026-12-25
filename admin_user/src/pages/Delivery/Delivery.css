@@ -9,12 +9,12 @@
     border: 1px solid tomato;
     border-radius: 20px;
     background-color: white;
-    color: tomato;
+    color: var(--brand-dark);
     cursor: pointer;
     font-size: 13px;
 }
 .delivery-tabs button.active{
-    background-color: tomato;
+    background-color: var(--brand-dark);
     color: white;
 }
 .delivery-list{
@@ -28,9 +28,9 @@
     gap: 6px;
     padding: 15px;
     border: 1px solid tomato;
-    border-radius: 6px;
+    border-radius: 10px;
     font-size: 13px;
-    color: #505050;
+    color: var(--muted);
 }
 .delivery-head{
     display: flex;
@@ -49,7 +49,7 @@
 .stage-dispatched{ background-color: #e67e22; }
 .stage-delivered{ background-color: #27ae60; }
 .delivery-placed{
-    color: #8a8a8a;
+    color: var(--muted);
     font-size: 12px;
 }
 .delivery-steps{
@@ -68,11 +68,11 @@
 }
 .delivery-steps li.done{
     border-top-color: tomato;
-    color: #333;
+    color: var(--ink);
 }
 .delivery-items{
     font-weight: 600;
-    color: #333;
+    color: var(--ink);
 }
 .delivery-amount{
     font-weight: 600;
@@ -98,18 +98,18 @@
     width: 64px;
     padding: 6px;
     border: 1px solid #c5c5c5;
-    border-radius: 4px;
+    border-radius: 10px;
 }
 .delivery-actions button{
     padding: 8px 14px;
     border: 1px solid tomato;
-    border-radius: 4px;
+    border-radius: 10px;
     background-color: white;
-    color: tomato;
+    color: var(--brand-dark);
     cursor: pointer;
 }
 .delivery-actions .delivery-primary{
-    background-color: tomato;
+    background-color: var(--brand-dark);
     color: white;
 }
 .delivery-actions button:disabled{
@@ -127,16 +127,16 @@
 .delivery-countdown span{
     font-size: 12px;
     font-weight: normal;
-    color: #8a8a8a;
+    color: var(--muted);
 }
 .delivery-minutes select{
     padding: 6px;
     border: 1px solid #c5c5c5;
-    border-radius: 4px;
+    border-radius: 10px;
     max-width: 200px;
 }
 .delivery-partner{
-    color: #333;
+    color: var(--ink);
 }
 .delivery-hint{
     font-size: 12px;

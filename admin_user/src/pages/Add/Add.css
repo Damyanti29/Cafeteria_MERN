@@ -1,45 +1,121 @@
+/* The content area shared by every admin page. */
 .add{
-    width:70% ;
-    margin-left: max(5vw,25px);
-    margin-top: 50px;
-    color: #6d6d6d;
+    flex: 1;
+    min-width: 0;
+    max-width: 1240px;
+    padding: 28px 32px 60px;
+    color: var(--muted);
     font-size: 16px;
-}
-.add form{
-    gap: 20px;
 }
 .flex-col{
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
- .add-img-upload img{
-    width: 120px;
+.add-form{
+    display: grid;
+    grid-template-columns: 300px minmax(0,460px);
+    align-items: start;
+    gap: 32px;
+    margin-top: 20px;
 }
-.add-product-name , .add-product-desc{
-width: max(40%,280px);
-}
-.add-product-name  input, .add-product-desc textarea{
-padding: 10px;
-
-}
-
-.add-category-price{
+.add-picture{
+    position: relative;
     display: flex;
-    gap: 20px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 240px;
+    padding: 18px;
+    overflow: hidden;
+    border: 2px dashed #cfd2da;
+    border-radius: 16px;
+    background-color: white;
+    text-align: center;
+    cursor: pointer;
 }
-
-.add-category-price select, .add-category-price input {
-  max-width: 120px;  
-  padding: 10px;
- 
+.add-picture:hover, .add-picture:focus-within{
+    border-color: var(--brand);
+    background-color: var(--brand-soft);
+}
+/* The file box itself is invisible but still covers the area, so it can also receive a dropped file. */
+.add-picture input{
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+.add-picture img{
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 10px;
+    object-fit: cover;
+}
+.add-picture b{
+    font-weight: 600;
+    color: var(--brand-dark);
+}
+.add-picture span{
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+}
+.add-fields{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.add-fields label{
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+}
+.add-fields input, .add-fields textarea, .add-fields select{
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #cfd2da;
+    border-radius: 10px;
+    outline-color: var(--brand);
+    background-color: white;
+    font-size: 16px;
+    color: var(--ink);
+}
+.add-fields textarea{
+    resize: vertical;
+}
+.add-row{
+    display: flex;
+    gap: 14px;
 }
 .add-btn{
-    max-width: 100px;
-    border-radius: 8px;
+    align-self: flex-start;
+    height: 46px;
+    padding: 0 28px;
     border: none;
-    cursor: pointer;
+    border-radius: 23px;
+    background-color: var(--brand-dark);
     color: white;
-    background-color: tomato;
-    height: 2rem;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.add-btn:disabled{
+    opacity: 0.6;
+}
+@media(max-width:900px){
+    .add{
+        padding: 20px 16px 50px;
+    }
+}
+@media(max-width:760px){
+    .add-form{
+        grid-template-columns: minmax(0,1fr);
+        gap: 22px;
+    }
 }

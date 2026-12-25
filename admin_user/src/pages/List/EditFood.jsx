@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react'
 import axios from 'axios'
+import { notify } from '../../utils/messages'
 import './EditFood.css'
+import { CATEGORIES } from '../../utils/categories'
 
-const CATEGORIES = ["Salad","Rolls","Deserts","Sandwich","Cake","Pure Veg","Pasta","Noodles"]
 
 // Form for changing an existing food. Leaving the picture empty keeps the current one.
 const EditFood = ({url,token,food,onClose,onSaved,onLogout}) => {
@@ -47,7 +48,7 @@ const EditFood = ({url,token,food,onClose,onSaved,onLogout}) => {
       }
     } catch (err) {
       if (err.response?.status===401) {
-        alert("Please login again")
+        notify.error("Please login again")
         onLogout()
       } else {
         setError(err.response?.data?.message || "Could not save the changes")

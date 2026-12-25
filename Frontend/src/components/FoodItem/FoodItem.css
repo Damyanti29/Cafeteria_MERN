@@ -1,61 +1,130 @@
+/* Every card in a row has the same height; the price and button always sit at the bottom. */
 .food-item{
-    margin: auto;
-    width: 100%;
-    border-radius: 15px;
-    box-shadow: 0px 0px  10px #00000015;
-    transition: 0.3ms;
-    animation: fadeIn 1s;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background-color: white;
+    transition: box-shadow 0.2s, transform 0.2s;
+    animation: fadeIn 0.6s;
+}
+.food-item:hover{
+    box-shadow: 0 10px 26px #1c23381f;
+    transform: translateY(-3px);
 }
 .food-item-image{
+    display: block;
     width: 100%;
-    border-radius: 15px 15px 0px 0px;
-
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
 }
-.food-list-info{
-   padding: 20px; 
-}
-.food-item-name-rating{
+.food-item-info{
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
+    flex: 1;
+    flex-direction: column;
+    padding: 16px;
 }
-.food-item-name-rating p{
-    font-weight: 500;
-    font-size: 20px;
+.food-item-name{
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink);
+}
+.food-item-name button{
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+.food-item-name button::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+}
+.food-item-name button:focus-visible{
+    outline: none;
+}
+.food-item-name button:focus-visible::after{
+    outline: 2px solid var(--brand);
+    outline-offset: -2px;
+}
+.food-item-stars{
+    align-self: flex-start;
+    height: 14px;
+    margin-top: 6px;
 }
 .food-item-descp{
-    color:#676767;
+    display: -webkit-box;
+    margin: 10px 0 14px;
+    overflow: hidden;
     font-size: 14px;
+    line-height: 1.45;
+    color: var(--muted);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
 }
-.food-item-price{
-    color:tomato;
-    font-weight: 500;
-    font-size: 22px;
-    margin: 10px 0px;
-}
-.food-item-image-container{
-    position: relative;
-
-}
-.add{
-    position: absolute;
-    width: 35px;
-    bottom: 15px;
-    right: 15px;
-    cursor: pointer;
-    border-radius: 50%;
-
-}
-.food-item-counter{
-    position: absolute;
-    border-radius: 50px;
-    bottom: 15px;
-    right: 15px;
-    cursor: pointer;
+.food-item-bottom{
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 10px;
-    padding: 6px;
-    background-color: aliceblue;
+    margin-top: auto;
+}
+/* Above the stretched button, so Add and the counter still work. */
+.food-item-add, .food-item-counter{
+    position: relative;
+    z-index: 1;
+}
+.food-item-price{
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink);
+}
+.food-item-add{
+    height: 40px;
+    padding: 0 24px;
+    border: 1px solid var(--brand);
+    border-radius: 20px;
+    background-color: white;
+    color: var(--brand-dark);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.food-item-add:hover{
+    background-color: var(--brand-dark);
+    border-color: var(--brand-dark);
+    color: white;
+}
+.food-item-counter{
+    display: flex;
+    align-items: center;
+    height: 40px;
+    border-radius: 20px;
+    background-color: var(--brand-dark);
+    color: white;
+    font-weight: 600;
+}
+.food-item-counter span{
+    min-width: 22px;
+    text-align: center;
+}
+.food-item-counter button{
+    width: 38px;
+    height: 40px;
+    border: none;
+    border-radius: 20px;
+    background: transparent;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+.food-item-counter button:hover{
+    background-color: #bd3720;
 }

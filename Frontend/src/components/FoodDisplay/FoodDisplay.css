@@ -24,3 +24,37 @@
     cursor: pointer;
     font-size: inherit;
 }
+
+/* Same size and spacing as a real card, so the page does not jump when the menu arrives. */
+.loading-card{
+    overflow: hidden;
+    padding-bottom: 16px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    animation: loadingPulse 1.4s ease-in-out infinite alternate;
+}
+.loading-picture{
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background-color: #ededf1;
+}
+.loading-line{
+    width: 70%;
+    height: 16px;
+    margin: 16px 16px 0;
+    border-radius: 8px;
+    background-color: #ededf1;
+}
+.loading-line.short{
+    width: 45%;
+}
+.loading-line.button{
+    width: 90px;
+    height: 40px;
+    margin-top: 34px;
+    margin-left: auto;
+    border-radius: 20px;
+}
+@keyframes loadingPulse{
+    to{ opacity: 0.45; }
+}

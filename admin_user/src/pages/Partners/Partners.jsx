@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import axios from 'axios'
+import { notify, ask } from '../../utils/messages'
 import './Partners.css'
 
 const EMPTY = {name:"",email:"",phone:"",password:""}
@@ -46,7 +47,7 @@ const PartnerCard = ({partner,url,token,handleError,refresh}) => {
     if (Object.keys(changes).length===0) return setMode("view")
     const reply = await send("update",{id:partner._id,...changes},"Could not save the changes")
     if (!reply) return
-    if (changes.email) alert(`${reply.data.name} now logs in with ${reply.data.email}.`)
+    notify.success(changes.email ? `${reply.data.name} now logs in with ${reply.data.email}` : reply.message)
     setMode("view")
     await refresh()
   }
@@ -55,26 +56,29 @@ const PartnerCard = ({partner,url,token,handleError,refresh}) => {
     event.preventDefault()
     const reply = await send("password",{id:partner._id,password},"Could not change the password")
     if (!reply) return
-    alert(reply.message)
+    notify.success(reply.message)
     setMode("view")
   }
 
   const setActive = async(active)=>{
-    if (!active && !window.confirm(`Switch off ${partner.name}? They will be logged out and cannot log in until you switch them back on.`)) return
+    if (!active && !await ask(`Switch off ${partner.name}? They will be logged out and cannot log in until you switch them back on.`,{title:"Switch off this partner?",confirm:"Switch off"})) return
     const reply = await send("status",{id:partner._id,active},"Could not update")
-    if (reply) await refresh()
+    if (!reply) return
+    notify.success(reply.message)
+    await refresh()
   }
 
   const remove = async()=>{
-    const sure = window.confirm(
+    const sure = await ask(
       `Delete ${partner.name} (${partner.email})?\n\n` +
       `Their account is removed for good and they cannot log in any more. ` +
-      `Their past deliveries keep their name.\n\nThis cannot be undone.`
+      `Their past deliveries keep their name.\n\nThis cannot be undone.`,
+      {title:"Delete this partner?",confirm:"Delete",danger:true}
     )
     if (!sure) return
     const reply = await send("delete",{id:partner._id},"Could not delete the delivery partner")
     if (!reply) return
-    alert(reply.message)
+    notify.success(reply.message)
     await refresh()
   }
 
@@ -143,7 +147,7 @@ const Partners = ({url,token,onLogout}) => {
 
   const handleError = useCallback((err,message)=>{
     if (err.response?.status===401) {
-      alert("Please login again")
+      notify.error("Please login again")
       onLogout()
       return ""
     }
@@ -156,7 +160,7 @@ const Partners = ({url,token,onLogout}) => {
       if (response.data.success) setList(response.data.data)
     } catch (err) {
       const message = handleError(err,"Could not load delivery partners")
-      if (message) alert(message)
+      if (message) notify.error(message)
     } finally {
       setLoading(false)
     }
@@ -176,7 +180,7 @@ const Partners = ({url,token,onLogout}) => {
     try {
       const response = await axios.post(`${url}/api/delivery/partners`,form,{headers:{token}})
       if (response.data.success) {
-        alert(`${response.data.data.name} can now log in with ${response.data.data.email} and the password you set.`)
+        notify.success(`${response.data.data.name} can now log in with ${response.data.data.email} and the password you set.`)
         setForm(EMPTY)
         await fetchList()
       } else {
@@ -191,7 +195,7 @@ const Partners = ({url,token,onLogout}) => {
 
   return (
     <div className='partners add flex-col'>
-      <p>Delivery Partners</p>
+      <h1 className='page-title'>Delivery Partners</h1>
 
       <form className='partner-form' onSubmit={addPartner}>
         <p className='partner-form-title'>Add a delivery partner</p>

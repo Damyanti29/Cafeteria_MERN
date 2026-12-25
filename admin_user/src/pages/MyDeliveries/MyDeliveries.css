@@ -2,7 +2,7 @@
     width: min(960px,100%);
     margin: 25px auto;
     padding: 0 15px;
-    color: #505050;
+    color: var(--muted);
 }
 .md-header{
     display: flex;
@@ -12,7 +12,7 @@
     gap: 15px;
 }
 .md-header h2{
-    color: #333;
+    color: var(--ink);
 }
 .md-summary{
     display: flex;
@@ -25,12 +25,12 @@
     min-width: 100px;
     padding: 8px 12px;
     border: 1px solid #f2b8ab;
-    border-radius: 6px;
+    border-radius: 10px;
     background-color: #fff6f4;
 }
 .md-summary b{
     font-size: 18px;
-    color: #333;
+    color: var(--ink);
 }
 .md-summary span{
     font-size: 11px;
@@ -45,15 +45,15 @@
     border: 1px solid tomato;
     border-radius: 20px;
     background-color: white;
-    color: tomato;
+    color: var(--brand-dark);
     cursor: pointer;
 }
 .md-tabs button.active{
-    background-color: tomato;
+    background-color: var(--brand-dark);
     color: white;
 }
 .md-empty{
-    color: #8a8a8a;
+    color: var(--muted);
 }
 .md-list{
     display: grid;
@@ -84,7 +84,7 @@
 .md-countdown span{
     font-size: 13px;
     font-weight: normal;
-    color: #8a8a8a;
+    color: var(--muted);
 }
 .md-delivered{
     font-weight: 600;
@@ -93,11 +93,11 @@
 .md-customer{
     font-size: 16px;
     font-weight: 600;
-    color: #333;
+    color: var(--ink);
 }
 .md-link{
     width: fit-content;
-    color: tomato;
+    color: var(--brand-dark);
 }
 .md-items{
     margin: 4px 0;
@@ -105,7 +105,7 @@
 }
 .md-payment{
     padding: 10px 12px;
-    border-radius: 6px;
+    border-radius: 10px;
 }
 .md-payment.due{
     background-color: #fff4e5;
@@ -124,7 +124,7 @@
 }
 .md-actions button{
     padding: 12px;
-    border-radius: 6px;
+    border-radius: 10px;
     font-size: 15px;
     cursor: pointer;
 }
@@ -136,7 +136,7 @@
 }
 .md-deliver{
     border: none;
-    background-color: tomato;
+    background-color: var(--brand-dark);
     color: white;
     font-weight: 600;
 }

@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import axios from 'axios'
+import { notify, ask } from '../../utils/messages'
 import './MyDeliveries.css'
 
 const REFRESH_MS = 20000
@@ -34,7 +35,7 @@ const MyDeliveries = ({url,token,onLogout}) => {
       }
     } catch (error) {
       if (error.response?.status===401) {
-        alert("Please login again")
+        notify.error("Please login again")
         onLogout()
       }
     } finally {
@@ -53,17 +54,18 @@ const MyDeliveries = ({url,token,onLogout}) => {
     const question = action==="cash"
       ? `Did you receive Rs.${order.amount} in cash from ${order.customer?.name ?? "the customer"}?`
       : `Mark the order for ${order.customer?.name ?? "this customer"} as delivered?`
-    if (!window.confirm(question)) return
+    if (!await ask(question,action==="cash" ? {title:"Cash received?",confirm:"Yes, received"} : {title:"Mark as delivered?",confirm:"Mark delivered"})) return
     setBusyId(order._id)
     try {
       const response = await axios.post(`${url}/api/delivery/${action==="cash" ? "cash" : "delivered"}`,{orderId:order._id},{headers:{token}})
-      if (!response.data.success) alert(response.data.message || "Something went wrong")
+      if (response.data.success) notify.success(response.data.message)
+      else notify.error(response.data.message || "Something went wrong")
     } catch (error) {
       if (error.response?.status===401) {
-        alert("Please login again")
+        notify.error("Please login again")
         return onLogout()
       }
-      alert(error.response?.data?.message || "Something went wrong")
+      notify.error(error.response?.data?.message || "Something went wrong")
     } finally {
       await fetchOrders()
       setBusyId(null)

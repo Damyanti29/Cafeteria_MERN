@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import './Users.css'
 import axios from 'axios'
+import { notify } from '../../utils/messages'
 
 const formatAddress = (a) => [a?.street, a?.city, a?.state, a?.zipcode, a?.country].filter(Boolean).join(", ")
 const formatDate = (value) => (value ? new Date(value).toLocaleString() : "-")
@@ -46,7 +47,7 @@ const Users = ({url,token,onLogout}) => {
         else setError("Could not load users")
       } catch (error) {
         if (error.response?.status===401) {
-          alert("Please login again")
+          notify.error("Please login again")
           onLogout()
         } else {
           setError("Could not load users")
@@ -60,7 +61,7 @@ const Users = ({url,token,onLogout}) => {
 
   return (
     <div className='users add'>
-      <p>Registered Users ({users.length})</p>
+      <h1 className='page-title'>Registered Users ({users.length})</h1>
       {loading && <p>Loading...</p>}
       {error && <p className='users-error' role='alert'>{error}</p>}
       {!loading && !error && users.length===0 && <p>No users yet.</p>}

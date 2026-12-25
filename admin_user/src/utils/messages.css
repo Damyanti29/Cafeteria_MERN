@@ -1,0 +1,67 @@
+:root{
+    --toastify-font-family: inherit;
+    --toastify-toast-bd-radius: 10px;
+}
+/* Below the top bar, so messages never cover the sound and Log out buttons. */
+.Toastify__toast-container.Toastify__toast-container--top-right{
+    top: calc(var(--nav-height) + 12px);
+}
+/* Phones and tablets: also below the row of page links. */
+@media(max-width:900px){
+    .Toastify__toast-container.Toastify__toast-container--top-right{
+        top: calc(var(--nav-height) + 66px);
+    }
+}
+.ask{
+    width: min(420px,calc(100% - 32px));
+    margin: auto;
+    border: none;
+    border-radius: 16px;
+    background-color: white;
+    box-shadow: 0 20px 50px #1c233840;
+}
+.ask::backdrop{
+    background-color: #1c233880;
+}
+.ask-box{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+.ask-box h2{
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink);
+}
+.ask-box p{
+    white-space: pre-line;
+}
+.ask-actions{
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 10px;
+}
+.ask-actions button{
+    height: 42px;
+    padding: 0 20px;
+    border: 1px solid #cfd2da;
+    border-radius: 21px;
+    background-color: white;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+}
+.ask-actions .ask-yes{
+    border-color: var(--brand-dark);
+    background-color: var(--brand-dark);
+    color: white;
+}
+.ask-actions .ask-yes.danger{
+    border-color: #b3261e;
+    background-color: #b3261e;
+}

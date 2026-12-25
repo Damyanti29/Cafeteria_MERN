@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import './orders.css'
 import axios from 'axios'
+import { notify } from '../../utils/messages'
 import PaymentBadge from '../../utils/payment'
 import { assets } from '../../assets/assets'
 
@@ -17,7 +18,7 @@ const Orders = ({url,token,onLogout}) => {
         else setError("Could not load orders")
       } catch (error) {
         if (error.response?.status===401) {
-          alert("Please login again")
+          notify.error("Please login again")
           onLogout()
         } else {
           setError("Could not load orders")
@@ -75,7 +76,7 @@ const Orders = ({url,token,onLogout}) => {
 
   return (
     <div className='orders add'>
-      <p>Orders ({orders.length})</p>
+      <h1 className='page-title'>Orders ({orders.length})</h1>
       {loading && <p>Loading...</p>}
       {error && <p className='orders-error' role='alert'>{error}</p>}
       {!loading && !error && orders.length===0 && <p>No orders yet.</p>}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Delivery scooter. The coloured tile keeps it clear on both dark and light browser tabs. -->
+  <rect width="64" height="64" rx="14" fill="#e5482d"/>
+  <g fill="#fff">
+    <rect x="8" y="12" width="21" height="17" rx="3"/>
+    <path d="M9.500 46c0-9 3.500-13.500 10.500-13.500h9a2 2 0 0 1 2 2V46z"/>
+    <rect x="20" y="39" width="29" height="6"/>
+  </g>
+  <path d="M38 15.500h6l5 27" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="19" cy="46" r="7" fill="#e5482d" stroke="#fff" stroke-width="5"/>
+  <circle cx="49" cy="46" r="7" fill="#e5482d" stroke="#fff" stroke-width="5"/>
+</svg>

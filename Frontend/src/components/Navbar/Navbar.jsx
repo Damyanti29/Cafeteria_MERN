@@ -1,101 +1,104 @@
-import React, { useState } from 'react'
+import React, { useRef, useContext, useEffect, useState } from 'react'
 import './Navbar.css'
 import { assets } from '../../assets/frontend_assets/assets'
-import { Link ,useLocation,useNavigate} from 'react-router-dom';
-import { useContext } from 'react';
-import { StoreContext } from '../context/StoreContext';
+import { Link, useLocation, useNavigate, useNavigationType } from 'react-router-dom'
+import { StoreContext } from '../context/StoreContext'
+import SearchBar from './SearchBar'
+import { useGoToSection } from '../../utils/useGoToSection'
 
+// Each link scrolls to a part of the home page.
+const LINKS = [
+  {label:"Home",target:"top"},
+  {label:"Menu",target:"Explore"},
+  {label:"Mobile App",target:"app-download"},
+  {label:"Contact Us",target:"footer"},
+]
 
 const Navbar = ({setShowLogin}) => {
+  const [active,setActive] = useState("top")
+  const [menuOpen,setMenuOpen] = useState(false)
+  const {cartItem,token,setToken} = useContext(StoreContext)
+  const navigate = useNavigate()
+  const {pathname} = useLocation()
+  const lastPage = useRef(pathname)
+  const navigationType = useNavigationType()
 
-    const [menu,setMenu]=useState("menu");
-    const {getTotalCartAmount,token,setToken,searchQuery,setSearchQuery}=useContext(StoreContext)
-    const [searchOpen,setSearchOpen]=useState(false);
+  // A newly opened page starts at the top. The browser's Back button keeps its own position.
+  useEffect(()=>{
+    // Opening a dish changes the address but not the page, so the menu stays where it was.
+    if (lastPage.current===pathname) return
+    lastPage.current = pathname
+    if (navigationType!=="POP") window.scrollTo({top:0,behavior:"instant"})
+  },[pathname,navigationType])
 
-    const navigate = useNavigate();
-    const {pathname} = useLocation();
+  const itemCount = Object.values(cartItem ?? {}).reduce((total,quantity)=>total+Math.max(Number(quantity) || 0,0),0)
 
-    // Results appear in the dish list on the home page, so go there and scroll to it.
-    const showResults =()=>{
-      const scroll =()=>document.getElementById("food-display")?.scrollIntoView({behavior:"smooth"});
-      if (pathname!=="/") {
-        navigate("/");
-        setTimeout(scroll,300);
-      } else {
-        scroll();
-      }
-    }
-    const onSearchChange =(event)=>{
-      setSearchQuery(event.target.value);
-      if (pathname!=="/") showResults();
-    }
-    const closeSearch =()=>{
-      setSearchQuery("");
-      setSearchOpen(false);
-    }
+  // Goes to a part of the home page, opening the home page first when needed.
+  const goToSection = useGoToSection()
+  const goTo = (target)=>{
+    setMenuOpen(false)
+    goToSection(target)
+  }
 
-    const logout =()=>{
-      localStorage.removeItem("token");
-      setToken("");
-      navigate("/");
+  const openPage = (path)=>{
+    setMenuOpen(false)
+    navigate(path)
+  }
 
-    }
+  const logout = ()=>{
+    localStorage.removeItem("token")
+    setToken("")
+    openPage("/")
+  }
 
   return (
-    <div className="navBar">
-       <Link to="/"><img src={assets.logo} alt="" className="logo" /></Link>
-      <ul className="navbar-menu">
-        <Link to="/" onClick={()=>setMenu("home")}className={menu==="home"?"active":""}>Home</Link>
-        <a  href="#Explore" onClick={()=>setMenu("menu")} className={menu==="menu"?"active":""}>Menu</a>
-        <a href="#app-download" onClick={()=>setMenu("mobile")}className={menu==="mobile"?"active":""}>Mobile-Download</a>
-        <a href="#footer" onClick={()=>setMenu("contact-us")}className={menu==="contact-us"?"active":""}>Contact Us</a>
-      </ul>
-      <div className="navbar-right">
-        <form className="navbar-search-box" role="search" onSubmit={(e)=>{e.preventDefault();showResults();}}>
-          {searchOpen && (
-            <>
-              <input
-                type="search"
-                value={searchQuery}
-                onChange={onSearchChange}
-                onKeyDown={(e)=>{ if (e.key==="Escape") closeSearch(); }}
-                placeholder="Search dishes..."
-                aria-label="Search dishes"
-                autoFocus
-              />
-              <button type="button" className="navbar-search-clear" onClick={closeSearch} aria-label="Close search">&times;</button>
-            </>
-          )}
-          <button
-            type={searchOpen?"submit":"button"}
-            className="navbar-search-toggle"
-            onClick={(e)=>{ if (!searchOpen) { e.preventDefault(); setSearchOpen(true); } }}
-            aria-label="Search"
-          >
-            <img src={assets.search_icon} alt="" />
-          </button>
-        </form>
-        <div className="navbar-search">
-           <Link to="/cart"><img src={assets.basket_icon} alt=""  /></Link> 
-            <div className={getTotalCartAmount()===0?"":"dot"}></div>
-        </div>
-        {!token?<button onClick={()=>setShowLogin(true)}>sign up</button>:
-        <div className="navbar-profile">
-          <img src={assets.profile_icon} alt="My account" onClick={()=>navigate('/account')} />
-          <ul className="nav-dropdown">
-            <li onClick={()=>navigate('/account')}><img src={assets.profile_icon} alt="" /><p>My Account</p></li>
-            <hr/>
-            <li onClick={()=>navigate('/account#my-orders')}> <img src={assets.bag_icon} alt="" /><p>Orders</p></li>
-            <hr/>
-            <li onClick={logout}><img src={assets.logout_icon} alt="" /><p>LogOut</p></li>
-          
-          </ul>
+    <header className='navBar'>
+      <div className='navbar-inner'>
+        <button type='button' className='navbar-toggle' onClick={()=>setMenuOpen((open)=>!open)}
+          aria-expanded={menuOpen} aria-controls='navbar-menu' aria-label={menuOpen ? "Close menu" : "Open menu"}>
+          <span /><span /><span />
+        </button>
 
-        </div>  
-        }
-        
+        <Link to='/' className='navbar-logo' onClick={()=>{ setActive("top"); goTo("top") }}><img src={assets.logo} alt='Cafeteria home' /></Link>
+
+        <nav id='navbar-menu' className={`navbar-menu ${menuOpen ? "open" : ""}`} aria-label='Main menu'>
+          {LINKS.map(({label,target})=>(
+            <button key={target} type='button' onClick={()=>{ setActive(target); goTo(target) }}
+              className={pathname==="/" && active===target ? "selected" : ""}>{label}</button>
+          ))}
+          {token && (
+            <div className='navbar-menu-account'>
+              <button type='button' onClick={()=>openPage("/account")}>My Account</button>
+              <button type='button' onClick={logout}>Log out</button>
+            </div>
+          )}
+        </nav>
+
+        <div className='navbar-search'>
+          <SearchBar onSearch={()=>goTo("food-display")} />
+        </div>
+
+        <div className='navbar-right'>
+          <Link to='/cart' className='navbar-basket' onClick={()=>setMenuOpen(false)}
+            aria-label={`Basket, ${itemCount} ${itemCount===1 ? "item" : "items"}`}>
+            <img src={assets.basket_icon} alt='' />
+            {itemCount>0 && <span className='navbar-count'>{itemCount>99 ? "99+" : itemCount}</span>}
+          </Link>
+          {!token ? <button type='button' className='navbar-signup' onClick={()=>{ setMenuOpen(false); setShowLogin(true) }}>Sign up</button> :
+            <div className='navbar-profile'>
+              <button type='button' className='navbar-profile-button' onClick={()=>openPage("/account")} aria-label='My account'>
+                <img src={assets.profile_icon} alt='' />
+              </button>
+              <div className='nav-dropdown'>
+                <button type='button' onClick={()=>openPage("/account")}><img src={assets.profile_icon} alt='' />My Account</button>
+                <button type='button' onClick={()=>openPage("/account#my-orders")}><img src={assets.bag_icon} alt='' />Orders</button>
+                <button type='button' onClick={logout}><img src={assets.logout_icon} alt='' />Log out</button>
+              </div>
+            </div>
+          }
+        </div>
       </div>
-    </div>
+    </header>
   )
 }
 

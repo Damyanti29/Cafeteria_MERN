@@ -4,18 +4,24 @@
     gap: 15px;
     width: min(90%,320px);
     margin: 60px auto;
-    color: #6d6d6d;
+    color: var(--muted);
+}
+.admin-login h2{
+    color: var(--ink);
 }
 .admin-login input{
-    padding: 10px;
+    padding: 12px;
+    border: 1px solid #cfd2da;
+    border-radius: 10px;
+    font-size: 16px;
 }
-.admin-login button, .logout-btn{
+.admin-login button{
     padding: 10px 20px;
     border: none;
     border-radius: 8px;
     cursor: pointer;
     color: white;
-    background-color: tomato;
+    background-color: var(--brand-dark);
 }
 .admin-login-error{
     color: #c0392b;
@@ -31,10 +37,10 @@
     padding: 9px;
     border-radius: 0;
     background-color: white;
-    color: tomato;
+    color: var(--brand-dark);
 }
 .admin-login .login-roles button.active{
-    background-color: tomato;
+    background-color: var(--brand-dark);
     color: white;
 }
 .admin-login button:disabled{
@@ -42,5 +48,5 @@
 }
 .login-hint{
     font-size: 12px;
-    color: #8a8a8a;
+    color: var(--muted);
 }

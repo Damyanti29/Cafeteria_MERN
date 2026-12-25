@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import axios from 'axios'
+import { notify } from '../../utils/messages'
 import './Feedback.css'
 
 const Stars = ({value}) => (
@@ -23,14 +24,14 @@ const Feedback = ({url,token,onLogout}) => {
         setList(response.data.data)
         setAverage(response.data.average)
       } else {
-        alert("Could not load feedback")
+        notify.error("Could not load feedback")
       }
     } catch (error) {
       if (error.response?.status===401) {
-        alert("Please login again")
+        notify.error("Please login again")
         onLogout()
       } else {
-        alert("Could not load feedback")
+        notify.error("Could not load feedback")
       }
     } finally {
       setLoading(false)
@@ -44,7 +45,7 @@ const Feedback = ({url,token,onLogout}) => {
 
   return (
     <div className='feedback add flex-col'>
-      <p>Feedback</p>
+      <h1 className='page-title'>Feedback</h1>
 
       {list.length>0 && (
         <div className='feedback-summary'>

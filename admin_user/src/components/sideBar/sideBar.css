@@ -1,40 +1,66 @@
 .sidebar{
-    width: 18%;
-    min-height: 100vh;
-    border: 1.5px solid #a9a9a9;
-    border-top: 0;
-    font-size: max(1vw,10px);
-}
-.sidebar-options{
-    padding-top: 50px;
-    padding-left: 20%;
+    position: sticky;
+    top: var(--nav-height);
     display: flex;
+    flex: none;
     flex-direction: column;
-    gap: 15px;
+    gap: 4px;
+    width: 236px;
+    height: calc(100vh - var(--nav-height));
+    padding: 20px 14px;
+    overflow-y: auto;
+    border-right: 1px solid var(--line);
+    background-color: white;
 }
-
 .sidebar-option{
     display: flex;
+    flex: none;
     align-items: center;
     gap: 12px;
-    border: 1px solid #a9a9a9;
-    border-right: 0;
-    padding: 8px 10px;
-   border-radius: 3px 0px 0px 3px;
-   cursor: pointer;
+    padding: 11px 12px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--ink);
 }
-
+.sidebar-option:hover{
+    background-color: #f4f4f7;
+}
 .sidebar-option.active{
-    background-color: #fff0ed;
-    border-color: tomato;
+    background-color: var(--brand-soft);
+    color: var(--brand-dark);
 }
+/* Phones and tablets: the links become a row under the top bar that slides sideways. */
 @media(max-width:900px){
-    .sidebar-option p{
-        display:none;
+    .sidebar{
+        z-index: 4;
+        flex-direction: row;
+        width: 100%;
+        height: auto;
+        padding: 8px 14px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+        scrollbar-width: none;
+    }
+    .sidebar::-webkit-scrollbar{
+        display: none;
+    }
+    .sidebar-option{
+        gap: 8px;
+        padding: 10px 12px;
     }
 }
-.sidebar-user-icon{
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
+.sidebar-count{
+    min-width: 24px;
+    margin-left: auto;
+    padding: 2px 7px;
+    border-radius: 12px;
+    background-color: var(--brand-dark);
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
 }

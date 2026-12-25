@@ -18,11 +18,11 @@
     padding: 25px;
     border-radius: 8px;
     background-color: white;
-    color: #505050;
+    color: var(--muted);
     font-size: 14px;
 }
 .edit-food h3{
-    color: #333;
+    color: var(--ink);
 }
 .edit-food label{
     display: flex;
@@ -32,7 +32,7 @@
 .edit-food input, .edit-food textarea, .edit-food select{
     padding: 9px 10px;
     border: 1px solid #c5c5c5;
-    border-radius: 4px;
+    border-radius: 10px;
     font: inherit;
     outline-color: tomato;
 }
@@ -46,11 +46,11 @@
     width: 80px;
     height: 80px;
     object-fit: cover;
-    border-radius: 6px;
+    border-radius: 10px;
     border: 1px dashed tomato;
 }
 .edit-food-image span{
-    color: tomato;
+    color: var(--brand-dark);
     text-decoration: underline;
 }
 .edit-food-row{
@@ -65,7 +65,7 @@
 }
 .edit-food-note{
     font-size: 12px;
-    color: #8a8a8a;
+    color: var(--muted);
 }
 .edit-food-actions{
     display: flex;
@@ -75,13 +75,13 @@
 .edit-food-actions button{
     padding: 9px 18px;
     border: 1px solid tomato;
-    border-radius: 4px;
+    border-radius: 10px;
     background-color: white;
-    color: tomato;
+    color: var(--brand-dark);
     cursor: pointer;
 }
 .edit-food-actions .edit-food-save{
-    background-color: tomato;
+    background-color: var(--brand-dark);
     color: white;
 }
 .edit-food-actions button:disabled{

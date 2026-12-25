@@ -7,6 +7,7 @@ import PlaceOrder from './pages/PlaceOrder/PlaceOrder'
 import Footer from './components/Footer/Footer'
 import Login from './components/Login/Login'
 import Account from './pages/Account/Account'
+import DishDetails from './components/DishDetails/DishDetails'
 
 const App = () => {
   const [showLogin,setShowLogin]=useState(false)
@@ -14,8 +15,8 @@ const App = () => {
     <>
     {showLogin?<Login setShowLogin={setShowLogin}/>:<>
     </>}
+     <Navbar setShowLogin={setShowLogin}/>
      <div className='App'>
-      <Navbar setShowLogin={setShowLogin}/>
       <Routes>
         <Route path='/' element={<Home/>}/>
         <Route path='/cart' element={<Cart setShowLogin={setShowLogin}/>}/>
@@ -25,6 +26,7 @@ const App = () => {
       
     </div>
     <Footer/>
+    <DishDetails/>
    
     </>
    

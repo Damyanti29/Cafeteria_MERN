@@ -5,12 +5,12 @@
     max-width: 640px;
     margin: 10px 0 25px;
     padding: 18px;
-    border: 1px solid #e2e2e2;
-    border-radius: 6px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
 }
 .partner-form-title{
     font-weight: 600;
-    color: #333;
+    color: var(--ink);
 }
 .partner-form-grid{
     display: grid;
@@ -20,15 +20,15 @@
 .partner-form input{
     padding: 9px 10px;
     border: 1px solid #c5c5c5;
-    border-radius: 4px;
+    border-radius: 10px;
     outline-color: tomato;
 }
 .partner-form button, .partner-card button{
     align-self: flex-start;
     padding: 8px 18px;
     border: 1px solid tomato;
-    border-radius: 4px;
-    background-color: tomato;
+    border-radius: 10px;
+    background-color: var(--brand-dark);
     color: white;
     cursor: pointer;
 }
@@ -38,7 +38,7 @@
 }
 .partner-hint{
     font-size: 12px;
-    color: #8a8a8a;
+    color: var(--muted);
 }
 .partner-error{
     color: #c0392b;
@@ -55,9 +55,9 @@
     gap: 5px;
     padding: 15px;
     border: 1px solid tomato;
-    border-radius: 6px;
+    border-radius: 10px;
     font-size: 13px;
-    color: #505050;
+    color: var(--muted);
 }
 .partner-card.off{
     border-color: #ccc;
@@ -66,11 +66,11 @@
 .partner-card button{
     padding: 6px 12px;
     background-color: white;
-    color: tomato;
+    color: var(--brand-dark);
     font-size: 12px;
 }
 .partner-card button.solid{
-    background-color: tomato;
+    background-color: var(--brand-dark);
     color: white;
 }
 .partner-card button.danger{
@@ -102,7 +102,7 @@
 .partner-edit input{
     padding: 7px 9px;
     border: 1px solid #c5c5c5;
-    border-radius: 4px;
+    border-radius: 10px;
     outline-color: tomato;
     font-size: 13px;
 }
@@ -114,7 +114,7 @@
 .partner-name{
     font-size: 15px;
     font-weight: 600;
-    color: #333;
+    color: var(--ink);
 }
 .partner-state{
     padding: 2px 8px;
@@ -128,7 +128,7 @@
 }
 .partner-state.off{
     background-color: #eee;
-    color: #777;
+    color: var(--muted);
 }
 @media (max-width:700px){
     .partner-form-grid{

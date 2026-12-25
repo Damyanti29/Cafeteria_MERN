@@ -1,11 +1,13 @@
 import React from 'react'
 import'./Header.css'
+import { useGoToSection } from '../../utils/useGoToSection'
 const Header = () => {
+  const goToSection = useGoToSection()
   return (
     <div className='header'>
       <div className="header-contents">
-        <h2>Order  your  favourite  Food  Here</h2>
-        <button>View Menu</button>
+        <h1>Order your favourite food here</h1>
+        <button type='button' onClick={()=>goToSection("Explore")}>View menu</button>
       </div>
     </div>
   )

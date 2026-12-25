@@ -1,0 +1,185 @@
+.tiles{
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+.tile{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-height: 124px;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background-color: white;
+}
+a.tile:hover{
+    border-color: var(--brand);
+}
+.tile strong{
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--ink);
+}
+.tile-label{
+    font-size: 15px;
+}
+.tile-note{
+    margin-top: auto;
+    font-size: 14px;
+}
+.tile.alert{
+    border-color: var(--brand);
+    background-color: var(--brand-soft);
+}
+.panels{
+    display: grid;
+    grid-template-columns: minmax(0,3fr) minmax(0,2fr);
+    gap: 16px;
+    margin-top: 16px;
+}
+.panel{
+    min-height: 200px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background-color: white;
+}
+.panel h2{
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+}
+.panel b{
+    font-weight: 600;
+    color: var(--ink);
+}
+.panel-note{
+    margin-bottom: 14px;
+    font-size: 14px;
+}
+.waiting-panel{
+    grid-column: 1 / -1;
+    min-height: 0;
+}
+.sales-chart{
+    display: flex;
+    border-bottom: none;
+}
+/* The whole column can be pointed at, not only the bar. */
+.sales-chart button{
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 0;
+    height: 210px;
+    border: none;
+    border-radius: 8px;
+    background: none;
+    color: var(--muted);
+    font-size: 13px;
+    cursor: pointer;
+}
+.sales-chart button.chosen{
+    background-color: #f7f7f9;
+}
+.sales-value{
+    margin-bottom: 4px;
+    color: var(--ink);
+}
+.sales-bar{
+    width: min(28px,60%);
+    border-radius: 4px 4px 0 0;
+    background-color: var(--brand-dark);
+}
+.sales-day{
+    width: 100%;
+    padding: 6px 0;
+    border-top: 1px solid #cfd2da;
+}
+.best-sellers, .waiting-list{
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    list-style: none;
+}
+.best-sellers li{
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: 6px 12px;
+    font-size: 15px;
+    color: var(--ink);
+}
+.best-sellers div{
+    grid-column: 1 / -1;
+    height: 8px;
+    border-radius: 0 4px 4px 0;
+    background-color: var(--brand-dark);
+}
+.waiting-list{
+    margin-top: 12px;
+}
+.waiting-list li{
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+}
+.waiting-amount{
+    flex: none;
+    text-align: right;
+}
+.panel-link{
+    display: inline-block;
+    margin-top: 14px;
+    font-weight: 500;
+    color: var(--brand-dark);
+}
+.panel-link:hover{
+    text-decoration: underline;
+}
+.dashboard-error{
+    margin-top: 12px;
+    color: #b3261e;
+}
+.placeholder{
+    border-color: transparent;
+    background-color: #ededf1;
+    animation: placeholder 1.4s ease-in-out infinite alternate;
+}
+@keyframes placeholder{
+    to{ opacity: 0.45; }
+}
+@media (prefers-reduced-motion: reduce){
+    .placeholder{
+        animation: none;
+    }
+}
+@media(max-width:1100px){
+    .tiles{
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+    .panels{
+        grid-template-columns: minmax(0,1fr);
+    }
+}
+@media(max-width:500px){
+    .tiles{
+        gap: 10px;
+    }
+    .tile{
+        padding: 14px;
+    }
+    .tile strong{
+        font-size: 26px;
+    }
+    .sales-value{
+        font-size: 11px;
+    }
+}

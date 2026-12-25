@@ -18,6 +18,11 @@
     gap: max(2vw,10px);
     margin-top: 40px;
 }
+/* The store pictures shrink to fit on phones. */
+.app-download-platform img{
+    display: block;
+    max-width: 100%;
+}
 .app-download-platform button:hover{
 transform: scale(1.05);
 }

@@ -8,13 +8,14 @@ import { StoreContext } from '../context/StoreContext'
 
 const Login = ({ setShowLogin }) => {
 
-  const {url,setToken}= useContext(StoreContext)
+  const {url,signIn}= useContext(StoreContext)
   const [currState, setCurrState] = useState("Sign Up")
   const [data,setData]=useState({
     name:"",
     email:"",
     password:""
   })
+  const [sending,setSending]=useState(false)
   const onChangeHandler = (event)=>{
     const name = event.target.name;
     const value = event.target.value;
@@ -31,15 +32,22 @@ if (currState==="Login") {
 }else{
   newUrl +="/api/user/register"
 }
-const response =await axios.post(newUrl,data);
+setSending(true)
+try {
+  const response =await axios.post(newUrl,data);
 
-if (response.data.success) {
-  setToken(response.data.token)
-  localStorage.setItem("token",response.data.token);
-  setShowLogin(false)
-}
-else{
-  alert(response.data.message)
+  if (response.data.success) {
+    signIn(response.data.token)
+    setShowLogin(false)
+  }
+  else{
+    alert(response.data.message)
+  }
+} catch (error) {
+  // No reply at all means the server is off or the internet is down.
+  alert(error.response?.data?.message || "Cannot reach the server. Please check your internet and try again.")
+} finally {
+  setSending(false)
 }
  }
 
@@ -58,7 +66,7 @@ else{
           <input name="email" onChange={onChangeHandler} value={data.email} type='email' placeholder='Enter your good email' required />
           <input name="password" onChange={onChangeHandler} value={data.password} type='password' placeholder='Enter your strong password' required />
         </div>
-        <button type='submit'>{currState === "Sign Up" ? "Create Account" : "Login"}</button>
+        <button type='submit' disabled={sending}>{sending ? "Please wait..." : currState === "Sign Up" ? "Create Account" : "Login"}</button>
         <div className="login-condition">
           <input type='checkbox' required />
           <p>Confirm you are Human</p>

@@ -1,47 +1,36 @@
-import React, { useContext} from 'react'
+import React, { useContext } from 'react'
 import './FoodItem.css'
-import { assets, food_list } from '../../assets/frontend_assets/assets'
+import { assets } from '../../assets/frontend_assets/assets'
 import { StoreContext } from '../context/StoreContext'
-const FoodItem = ({id,name,price,description,image}) => {
-    
-     const {cartItem,addToCart,removeFromCart,url} =useContext(StoreContext)
-  return (
-    <div className='food-item'>
-        <div className="food-item-image-container">
-            <img src={url+"/images/"+image} alt="" className="food-item-image" />
-{/*             {
-                !cartItem
-                ?<img onClick={()=>addToCart(id)} src={assets.add_icon_white} className='add' />:
-                <div className="food-item-counter">
-                    <img onClick={()=>removeFromCart(id)}  src={assets.remove_icon_red} alt="" />
-                    <p>{cartItem[id]}</p>
-                    <img onClick={()=>addToCart(id)}   src={assets.add_icon_green} alt="" />
-                </div>
-            } */}
-            {
-  !cartItem?.[id] || cartItem[id] === 0 ? (
-    <img onClick={() => addToCart(id)} src={assets.add_icon_white} className="add" alt="add-icon" />
-  ) : (
-    <div className="food-item-counter">
-      <img onClick={() => removeFromCart(id)} src={assets.remove_icon_red} alt="remove-icon" />
-      <p>{cartItem[id]}</p>
-      <img onClick={() => addToCart(id)} src={assets.add_icon_green} alt="add-icon" />
-    </div>
-  )
-}
+import { useDishDetails } from '../../utils/useDishDetails'
 
+const FoodItem = ({id,name,price,description,image}) => {
+  const {cartItem,addToCart,removeFromCart,url} = useContext(StoreContext)
+  const {openDish} = useDishDetails()
+  const quantity = cartItem?.[id] || 0
+
+  return (
+    <article className='food-item'>
+      <img src={url+"/images/"+image} alt={name} className='food-item-image' loading='lazy' />
+      <div className='food-item-info'>
+        {/* This button stretches over the whole card (see the CSS), so the picture opens the dish too. */}
+        <h3 className='food-item-name'><button type='button' onClick={()=>openDish(id)} aria-haspopup='dialog'>{name}</button></h3>
+        <img src={assets.rating_starts} alt='' className='food-item-stars' />
+        <p className='food-item-descp'>{description}</p>
+        <div className='food-item-bottom'>
+          <p className='food-item-price'>Rs.{price}</p>
+          {quantity===0 ? (
+            <button type='button' className='food-item-add' onClick={()=>addToCart(id)} aria-label={`Add ${name} to basket`}>Add</button>
+          ) : (
+            <div className='food-item-counter'>
+              <button type='button' onClick={()=>removeFromCart(id)} aria-label={`Remove one ${name}`}>&minus;</button>
+              <span aria-live='polite'>{quantity}</span>
+              <button type='button' onClick={()=>addToCart(id)} aria-label={`Add one more ${name}`}>+</button>
+            </div>
+          )}
         </div>
-      <div className="food-list-info">
-        <div className="food-item-name-rating">
-            <p>{name}</p>
-            <img src={assets.rating_starts} alt="" />
-        </div>
-        <p className="food-item-descp">
-            {description}
-        </p>
-        <p className="food-item-price">Rs.{price +30}</p>
       </div>
-    </div>
+    </article>
   )
 }
 

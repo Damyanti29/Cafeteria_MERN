@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import axios from 'axios'
+import { notify, ask } from '../../utils/messages'
 import './Delivery.css'
 import PaymentBadge from '../../utils/payment'
 
@@ -14,7 +15,8 @@ const formatCountdown = (ms) => {
 }
 
 // Orders that are not delivered yet, with the next step for each: Accept, Dispatch (with a delivery time) or Mark delivered.
-const Delivery = ({url,token,onLogout}) => {
+// `waiting` is the site-wide count of new orders; `onOrdersChanged` refreshes it after a change made here.
+const Delivery = ({url,token,onLogout,waiting,onOrdersChanged}) => {
   const [orders,setOrders] = useState([])
   const [loading,setLoading] = useState(true)
   const [stage,setStage] = useState("All")
@@ -27,10 +29,10 @@ const Delivery = ({url,token,onLogout}) => {
 
   const handleError = useCallback((error,message)=>{
     if (error.response?.status===401) {
-      alert("Please login again")
+      notify.error("Please login again")
       onLogout()
     } else {
-      alert(error.response?.data?.message || message)
+      notify.error(error.response?.data?.message || message)
     }
   },[onLogout])
 
@@ -59,6 +61,9 @@ const Delivery = ({url,token,onLogout}) => {
     return ()=>{ clearInterval(refresh); clearInterval(tick) }
   },[fetchOrders])
 
+  // A new order was announced: show it here at once.
+  useEffect(()=>{ if (waiting) fetchOrders() },[waiting,fetchOrders])
+
   const counts = useMemo(()=>Object.fromEntries(STAGES.map((name)=>[name,orders.filter((order)=>order.status===name).length])),[orders])
   // Oldest first, so the order waiting longest is at the top.
   const shown = useMemo(()=>orders
@@ -66,16 +71,18 @@ const Delivery = ({url,token,onLogout}) => {
     .sort((a,b)=>new Date(a.date)-new Date(b.date)),[orders,stage])
 
   const send = async(order,status,extra={})=>{
-    if (status==="Delivered" && !window.confirm(`Mark the order for ${order.customer?.name ?? "this customer"} as delivered?`)) return
+    if (status==="Delivered" && !await ask(`Mark the order for ${order.customer?.name ?? "this customer"} as delivered?`,{title:"Mark as delivered?",confirm:"Mark delivered"})) return
     setBusyId(order._id)
     try {
       const response = await axios.post(`${url}/api/order/status`,{orderId:order._id,status,...extra},{headers:{token}})
-      if (!response.data.success) alert(response.data.message || "Could not update the order")
+      if (response.data.success) notify.success(response.data.message)
+      else notify.error(response.data.message || "Could not update the order")
       await fetchOrders()
     } catch (error) {
       handleError(error,"Could not update the order")
       await fetchOrders()
     } finally {
+      onOrdersChanged()
       setBusyId(null)
     }
   }
@@ -85,20 +92,22 @@ const Delivery = ({url,token,onLogout}) => {
   const riderFor = (order) => riderChoice[order._id] ?? order.riderId ?? ""
   const dispatch = (order) => {
     const value = Number(minutesFor(order))
-    if (!Number.isInteger(value) || value<1 || value>240) return alert("Please enter the delivery time in whole minutes, from 1 to 240")
+    if (!Number.isInteger(value) || value<1 || value>240) return notify.error("Please enter the delivery time in whole minutes, from 1 to 240")
     send(order,"Dispatched",{minutes:value,riderId:riderFor(order)})
   }
 
   // For orders the cafe delivers itself: record the cash before marking delivered.
   const recordCash = async(order)=>{
-    if (!window.confirm(`Confirm Rs.${order.amount} cash was received from ${order.customer?.name ?? "the customer"}?`)) return
+    if (!await ask(`Confirm Rs.${order.amount} cash was received from ${order.customer?.name ?? "the customer"}?`,{title:"Cash received?",confirm:"Cash received"})) return
     setBusyId(order._id)
     try {
       const response = await axios.post(`${url}/api/order/cash`,{orderId:order._id},{headers:{token}})
-      if (!response.data.success) alert(response.data.message || "Could not record the cash")
+      if (response.data.success) notify.success(response.data.message)
+      else notify.error(response.data.message || "Could not record the cash")
     } catch (error) {
       handleError(error,"Could not record the cash")
     } finally {
+      onOrdersChanged()
       await fetchOrders()
       setBusyId(null)
     }
@@ -127,7 +136,7 @@ const Delivery = ({url,token,onLogout}) => {
 
   return (
     <div className='delivery add flex-col'>
-      <p>Delivery</p>
+      <h1 className='page-title'>Delivery</h1>
       <div className='delivery-tabs' role='tablist'>
         {["All","Placed","Accepted","Dispatched"].map((name)=>(
           <button key={name} type='button' role='tab' aria-selected={stage===name} className={stage===name ? "active" : ""} onClick={()=>setStage(name)}>

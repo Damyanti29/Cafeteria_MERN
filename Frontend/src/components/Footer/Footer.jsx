@@ -1,13 +1,17 @@
 import React from 'react'
 import './Footer.css'
+import { useNavigate } from 'react-router-dom'
 import { assets } from '../../assets/frontend_assets/assets'
+import { useGoToSection } from '../../utils/useGoToSection'
 const Footer = () => {
+  const navigate = useNavigate()
+  const goToSection = useGoToSection()
   return (
     <div className='footer' id='footer'>
       <div className="footer-content">
         <div className="footer-content-left">
        <img src={assets.logo_footer} alt=""  className='logo-footer'/>
-       <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia laudantium quibusdam accusantium itaque, rerum a consectetur fuga recusandae laborum consequuntur ex! Eaque iure, exercitationem quis nemo ipsum eveniet officia rerum.</p>
+       <p>Browse the menu, order in a few clicks, and follow your food from our kitchen to your door.</p>
        <div className="footer-social-icon">
        <img src={assets.linkedin_icon} alt="" />
        <img src={assets.facebook_icon} alt="" />
@@ -18,10 +22,10 @@ const Footer = () => {
         <div className="footer-content-center">
          <h2>Damyanti's Company</h2>
          <ul>
-          <li>Home</li>
-          <li>About us</li>
-          <li>Delivery</li>
-          <li>Privacy Policy</li>
+          <li><button type='button' onClick={()=>goToSection("top")}>Home</button></li>
+          <li><button type='button' onClick={()=>goToSection("Explore")}>Menu</button></li>
+          <li><button type='button' onClick={()=>navigate("/cart")}>My basket</button></li>
+          <li><button type='button' onClick={()=>navigate("/account#my-orders")}>My orders</button></li>
          </ul>
         </div>
         <div className="footer-content-right">
@@ -35,7 +39,7 @@ const Footer = () => {
       </div>
       <hr/>
       <p className="footer-copyright">
-       Copyright © 2024 Cafeteria Billing System. All Rights Reserved.
+       Copyright © {new Date().getFullYear()} Cafeteria Billing System. All Rights Reserved.
       </p>
     </div>
   )

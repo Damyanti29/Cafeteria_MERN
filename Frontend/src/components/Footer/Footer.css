@@ -29,7 +29,21 @@ gap: 20px;
 .footer-content-center li, .footer-content-left li, .footer-content-right  li{
   list-style: none;
   margin-bottom: 10px;
+}
+.footer-content-left p{
+  max-width: 420px;
+  line-height: 1.6;
+}
+.footer-content-center button{
+  border: none;
+  background: none;
+  color: inherit;
+  font-size: inherit;
   cursor: pointer;
+}
+.footer-content-center button:hover{
+  color: white;
+  text-decoration: underline;
 }
  .footer-content-right h2,.footer-content-center h2{
     color: white;
@@ -38,7 +52,6 @@ gap: 20px;
 .footer-social-icon img{
     width: 40px;
     margin-right: 15px;
-    cursor: pointer; 
     
 }
 .footer hr{

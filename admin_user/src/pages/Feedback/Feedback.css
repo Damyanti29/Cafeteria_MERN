@@ -5,18 +5,18 @@
     flex-wrap: wrap;
     margin: 10px 0 20px;
     padding: 15px 20px;
-    border: 1px solid #e2e2e2;
-    border-radius: 6px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
     text-align: center;
 }
 .feedback-average{
     font-size: 36px;
     font-weight: 600;
-    color: #333;
+    color: var(--ink);
 }
 .feedback-total{
     font-size: 12px;
-    color: #8a8a8a;
+    color: var(--muted);
 }
 .feedback-bars{
     display: flex;
@@ -33,7 +33,7 @@
 }
 .feedback-bar > div{
     height: 8px;
-    border-radius: 4px;
+    border-radius: 10px;
     background-color: #eee;
     overflow: hidden;
 }
@@ -66,26 +66,26 @@
     flex-direction: column;
     gap: 6px;
     padding: 15px;
-    border: 1px solid #e2e2e2;
-    border-radius: 6px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
     font-size: 13px;
-    color: #505050;
+    color: var(--muted);
 }
 .feedback-card-head{
     display: flex;
     justify-content: space-between;
     align-items: center;
     font-size: 11px;
-    color: #8a8a8a;
+    color: var(--muted);
 }
 .feedback-note{
-    color: #333;
+    color: var(--ink);
     font-style: italic;
 }
 .feedback-no-note{
     color: #aaa;
 }
 .feedback-order{
-    color: #8a8a8a;
+    color: var(--muted);
     font-size: 12px;
 }

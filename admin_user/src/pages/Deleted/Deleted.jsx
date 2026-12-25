@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import axios from 'axios'
+import { notify, ask } from '../../utils/messages'
 import '../List/List.css'
 import './Deleted.css'
 
@@ -11,11 +12,11 @@ const Deleted = ({url,token,onLogout}) => {
 
   const handleError = useCallback((error,message)=>{
     if (error.response?.status===401) {
-      alert("Please login again")
+      notify.error("Please login again")
       onLogout()
     } else {
       console.error(error)
-      alert(error.response?.data?.message || message)
+      notify.error(error.response?.data?.message || message)
     }
   },[onLogout])
 
@@ -23,7 +24,7 @@ const Deleted = ({url,token,onLogout}) => {
     try {
       const response = await axios.get(`${url}/api/food/deleted`,{headers:{token}})
       if (response.data.success) setList(response.data.data)
-      else alert("Could not load deleted food")
+      else notify.error("Could not load deleted food")
     } catch (error) {
       handleError(error,"Could not load deleted food")
     } finally {
@@ -34,11 +35,12 @@ const Deleted = ({url,token,onLogout}) => {
   useEffect(()=>{ fetchDeleted() },[fetchDeleted])
 
   const act = async(food,action)=>{
-    if (action==="purge" && !window.confirm(`Delete "${food.name}" for good? Its picture is removed too. This cannot be undone.`)) return
+    if (action==="purge" && !await ask(`Delete "${food.name}" for good? Its picture is removed too. This cannot be undone.`,{title:"Delete forever?",confirm:"Delete forever",danger:true})) return
     setBusyId(food._id)
     try {
       const response = await axios.post(`${url}/api/food/${action}`,{id:food._id},{headers:{token}})
-      if (!response.data.success) alert(response.data.message || "Something went wrong")
+      if (response.data.success) notify.success(response.data.message)
+      else notify.error(response.data.message || "Something went wrong")
       await fetchDeleted()
     } catch (error) {
       handleError(error,"Something went wrong")
@@ -51,7 +53,7 @@ const Deleted = ({url,token,onLogout}) => {
 
   return (
     <div className='list add flex-col'>
-      <p>Recently Deleted</p>
+      <h1 className='page-title'>Recently Deleted</h1>
       <p className="filters-count">Deleted food is hidden from the menu. Restore puts it back; Delete forever removes it for good.</p>
       <div className="list-table">
         <div className="list-table-format deleted-format title">

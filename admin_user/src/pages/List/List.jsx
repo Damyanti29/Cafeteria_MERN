@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import './List.css'
 import axios from 'axios'
+import { notify, ask } from '../../utils/messages'
 import EditFood from './EditFood'
 const List = ({url,token,onLogout}) => {
 
@@ -40,7 +41,7 @@ const List = ({url,token,onLogout}) => {
             setList(response.data.data);
         }
         else{
-            alert("Error");
+            notify.error("Could not load the food list");
         }
     }
 
@@ -50,24 +51,24 @@ const List = ({url,token,onLogout}) => {
     const removeFood= async(foodId)=>{
     const food = list.find((item)=>item._id===foodId)
     // Deleted food goes to "Recently Deleted", where it can be restored.
-    if (!window.confirm(`Delete "${food?.name ?? "this food"}"? It will move to Recently Deleted, where you can restore it.`)) return
+    if (!await ask(`Delete "${food?.name ?? "this food"}"? It will move to Recently Deleted, where you can restore it.`,{title:"Delete this dish?",confirm:"Delete",danger:true})) return
     try {
 
      const response= await axios.post(`${url}/api/food/remove`,{id:foodId},{headers:{token}})
      await fetchList();
      if (response.data.success) {
-       alert("Moved to Recently Deleted");
+       notify.success("Moved to Recently Deleted");
     }
     else{
-        alert("Error in Removing");
+        notify.error("Could not delete the food");
     }
 }catch(error){
     if (error.response?.status===401) {
-        alert("Please login again");
+        notify.error("Please login again");
         onLogout();
     } else {
         console.error(error)
-        alert("Error in Removing");
+        notify.error("Could not delete the food");
     }
    
 }
@@ -79,7 +80,7 @@ const List = ({url,token,onLogout}) => {
 
   return (
     <div className='list add flex-col'>
-      <p>All Food List</p>
+      <h1 className='page-title'>Food list</h1>
       <div className="filters">
         <input type="search" value={search} onChange={(e)=>setSearch(e.target.value)} placeholder="Search name or description" aria-label="Search food" />
         <select value={category} onChange={(e)=>setCategory(e.target.value)} aria-label="Category">
@@ -115,7 +116,7 @@ const List = ({url,token,onLogout}) => {
                     <p>Rs.{item.price}</p>
                     <div className='list-actions'>
                         <button type='button' className='edit-btn' onClick={()=>setEditing(item)} aria-label={`Edit ${item.name}`}>Edit</button>
-                        <p onClick={()=>removeFood(item._id)} className='cursor' role='button' aria-label={`Delete ${item.name}`}>X</p>
+                        <button type='button' className='purge-btn' onClick={()=>removeFood(item._id)} aria-label={`Delete ${item.name}`}>Delete</button>
                     </div>
 
                 </div>
@@ -129,7 +130,7 @@ const List = ({url,token,onLogout}) => {
           token={token}
           food={editing}
           onClose={()=>setEditing(null)}
-          onSaved={async()=>{ setEditing(null); await fetchList(); alert("Food updated") }}
+          onSaved={async()=>{ setEditing(null); await fetchList(); notify.success("Food updated") }}
           onLogout={onLogout}
         />
       )}

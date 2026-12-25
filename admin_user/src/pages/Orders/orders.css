@@ -9,10 +9,12 @@
     grid-template-columns: 0.5fr 2fr 1fr 1fr 1fr;
     align-items: start;
     gap: 20px;
-    border: 1px solid tomato;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background-color: white;
     padding: 20px;
     font-size: 14px;
-    color: #505050;
+    color: var(--muted);
 }
 .order-item img{
     width: 40px;
@@ -24,7 +26,7 @@
     font-weight: 600;
 }
 .order-status{
-    color: tomato;
+    color: var(--brand-dark);
     font-weight: 600;
 }
 .order-date{
@@ -42,7 +44,20 @@
         width: 30px;
     }
 }
+/* Phones: picture on the left, everything else stacked beside it. */
+@media (max-width:600px){
+    .order-item{
+        grid-template-columns: 30px minmax(0,1fr);
+        gap: 6px 14px;
+        padding: 16px;
+        font-size: 14px;
+    }
+    .order-item > :not(img){
+        grid-column: 2;
+        margin-bottom: 0;
+    }
+}
 .order-map-link{
-    color: tomato;
+    color: var(--brand-dark);
     text-decoration: underline;
 }
